@@ -162,3 +162,38 @@ input[type=range]{width:100%;height:44px;accent-color:var(--lem)}
 .dentry summary b{font-size:18px}
 .dentry summary span{opacity:.7;font-size:15px}
 .dentry h3{display:none}
+/* video lessons */
+.vwrap{flex:1;overflow:auto;padding:16px 16px 10px;display:flex;flex-direction:column;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.vstage{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#1a1030;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.vstage svg{width:100%;height:100%;display:block}
+.vstage svg *{transform-box:fill-box;transform-origin:center}
+.vstage.vp *{animation-play-state:paused!important}
+.vcap{font-size:19px;line-height:1.45;font-weight:700;min-height:5.6em;margin:0}
+.vctl{display:flex;gap:10px;align-items:center;justify-content:center}
+.vbtn{min-width:56px;min-height:52px;border-radius:99px;border:2px solid #4f6b5b;background:#0d1a12;color:var(--cream);font-weight:900;font-size:16px;padding:0 16px}
+.vbtn.main{background:var(--lem);color:#2a2104;border-color:var(--lem);min-width:110px}
+.vbtn.on{border-color:var(--lem);color:var(--lem)}
+.vb{font:900 17px ui-rounded,Nunito,sans-serif;fill:#1b1b2f;text-anchor:middle}
+.vs{font:800 14px ui-rounded,Nunito,sans-serif;text-anchor:middle;fill:#fff}
+.vc{font:900 16px ui-rounded,Nunito,sans-serif;text-anchor:middle;fill:#2a2104;letter-spacing:1px}
+.vt{font:900 18px ui-rounded,Nunito,sans-serif;text-anchor:middle;letter-spacing:2px}
+.vh{font:900 34px ui-rounded,Nunito,sans-serif;text-anchor:middle}
+.vl{font:900 18px ui-rounded,Nunito,sans-serif;text-anchor:middle}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideR{from{transform:translateX(300px)}to{transform:none}}
+@keyframes slideL{from{transform:translateX(-300px)}to{transform:none}}
+@keyframes dropIn{from{transform:translateY(-260px)}to{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes up22{to{transform:translateY(-24px)}}
+@keyframes down22{to{transform:translateY(24px)}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.9}}
+@keyframes curtL{to{transform:translateX(-215px)}}
+@keyframes curtR{to{transform:translateX(215px)}}
+@keyframes fall{to{transform:translate(0,150px) rotate(35deg);opacity:0}}
+@keyframes shift{to{transform:translate(var(--dx,0px),var(--dy,0px))}}
+@keyframes wiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes snip{from{transform:rotate(0)}to{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.vstage svg *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}

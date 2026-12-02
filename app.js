@@ -12,6 +12,7 @@ const NOTE = {mouth:'Chewing plus salivary amylase starts breaking down starch.'
 const ORDER = ['mouth','eso','stomach','liver','gall','panc','small','large'];
 const LBL = {mouth:[40,58,'e',137,58],eso:[262,96,'s',152,96],liver:[40,140,'e',90,140],gall:[40,190,'e',112,178],stomach:[262,160,'s',215,160],panc:[262,214,'s',205,212],small:[262,290,'s',184,290],large:[40,300,'e',100,300]};
 const ART = {
+play:`<circle cx="100" cy="100" r="78" fill="#e5533d"/><path d="M82 62l58 38l-58 38z" fill="#fff"/>`,
 atom:`<circle cx="100" cy="100" r="16" fill="#e5533d"/><circle cx="108" cy="94" r="10" fill="#f2c94c"/><g fill="none" stroke="#f4efe2" stroke-width="5"><ellipse cx="100" cy="100" rx="78" ry="28"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(120 100 100)"/></g><circle cx="178" cy="100" r="8" fill="#9fd3e6"/><circle cx="61" cy="33" r="8" fill="#9fd3e6"/><circle cx="61" cy="167" r="8" fill="#9fd3e6"/>`,
 chain:`<g stroke="#f4efe2" stroke-width="7">${[[40,120,75,80],[75,80,115,120],[115,120,150,80],[75,80,75,40],[150,80,150,40]].map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</g>${[[40,120],[75,80],[115,120],[150,80]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="17" fill="#4b4f4d" stroke="#f4efe2" stroke-width="4"/>`).join('')}<circle cx="75" cy="36" r="12" fill="#e5533d"/><circle cx="150" cy="36" r="12" fill="#9fd3e6"/><circle cx="115" cy="158" r="11" fill="#f4efe2"/>`,
 membrane:`${[0,1,2,3,4,5,6].map(i=>`<circle cx="${28+i*24}" cy="66" r="11" fill="#f2c94c"/><path d="M${24+i*24} 76v28M${32+i*24} 76v28" stroke="#f4efe2" stroke-width="4"/><circle cx="${28+i*24}" cy="146" r="11" fill="#f2c94c"/><path d="M${24+i*24} 136v-28M${32+i*24} 136v-28" stroke="#f4efe2" stroke-width="4"/>`).join('')}<rect x="88" y="52" width="30" height="108" rx="14" fill="#e5533d"/>`,
@@ -153,7 +154,8 @@ function subjectPage(sid) {
 function unitMenu(sid, ui) {
   const u = SUBJ[sid].units[ui], b = ps(sid).best;
   const gname = {match:'Match pairs', sort:'Sort it', order:'Put in order'};
-  const items = (u.learn ? [['learn', 'book', 'Learn', 'Start here: the lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${u.qs.length} questions`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${u.qs.length}` : ''],
+  const V = (window.VIDEOS || {})[u.id];
+  const items = (V ? [['watch', 'play', 'Watch', `Animated lesson · ${V.scenes.length} scenes`, b[u.id + ':watch'] ? '✓' : '']] : []).concat(u.learn ? [['learn', 'book', 'Learn', 'The lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${u.qs.length} questions`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${u.qs.length}` : ''],
     ['cards', 'cards', 'Flashcards', `${u.cards.length} cards`, b[u.id + ':cards'] ? '✓' : '']]
     .concat(u.games.map((g, gi) => ['g' + gi, g.type, g.title, gname[g.type], b[u.id + ':g' + gi] ? '✓' : ''])));
   const m = document.createElement('div');
@@ -163,7 +165,8 @@ function unitMenu(sid, ui) {
     if (e.target === m) return m.remove();
     const it = e.target.closest('[data-mi]'); if (!it) return;
     m.remove(); const k = it.dataset.mi;
-    if (k === 'learn') learn(sid, u);
+    if (k === 'watch') watch(sid, u, V);
+    else if (k === 'learn') learn(sid, u);
     else if (k === 'quiz') quiz(sid, shuf(u.qs.map(q => ({...q, art:u.art}))), u.name, u.id + ':quiz');
     else if (k === 'cards') cards(sid, u.cards, u.name, u.id + ':cards');
     else { const gi = +k.slice(1), g = u.games[gi]; ({match, sort:sortG, order:orderG})[g.type](sid, g, g.title, u.id + ':' + k); }
@@ -185,7 +188,7 @@ function subjAct(sid, k) {
 
 // ---------- play shell ----------
 function open(html) { P.innerHTML = html; P.classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeP() { if (R && R.timer) clearInterval(R.timer); P.classList.remove('on'); P.innerHTML = ''; document.body.style.overflow = ''; R = null; render(); }
+function closeP() { if (R && R.timer) clearInterval(R.timer); if (R && R.kind === 'watch') vStop(); P.classList.remove('on'); P.innerHTML = ''; document.body.style.overflow = ''; R = null; render(); }
 const bar = pct => `<div class="bar"><button class="x" data-act="close" aria-label="Close">×</button><div class="prog"><i style="width:${pct}%"></i></div></div>`;
 const setProg = pct => { const i = P.querySelector('.prog i'); if (i) i.style.width = pct + '%'; };
 const PRAISE = ['Correct!', 'Nicely done!', 'You got it!', 'Great job!'];
@@ -479,6 +482,53 @@ function bioCalc(n) {
   return out;
 }
 
+
+// ---------- video lessons ----------
+const SPEECH = 'speechSynthesis' in window;
+let VOICE = (() => { try { return localStorage.getItem('bela-voice') !== 'off'; } catch (e) { return true; } })();
+function watch(sid, u, V) {
+  R = {kind:'watch', sid, title:V.title, key:u.id + ':watch', V, i:0, playing:false, again:() => watch(sid, u, V)};
+  open(bar(0) + `<div class="vwrap"><div class="vstage" id="vs"></div><p class="vcap" id="vcap"></p><div class="vctl"><button class="vbtn" data-act="vprev" aria-label="Previous scene">‹ Back</button><button class="vbtn main" data-act="vplay" id="vplay">Play</button><button class="vbtn" data-act="vnext" aria-label="Next scene">Next ›</button></div>${SPEECH ? `<div class="vctl"><button class="vbtn${VOICE ? ' on' : ''}" data-act="vvoice" id="vvoice">Voice: ${VOICE ? 'on' : 'off'}</button></div>` : ''}</div>`);
+  vScene(false);
+}
+function vStop() { clearTimeout(R && R.vt); if (SPEECH) speechSynthesis.cancel(); }
+function vScene(autoplay) {
+  vStop();
+  const sc = R.V.scenes[R.i];
+  const st = P.querySelector('#vs');
+  st.innerHTML = sc.svg();
+  P.querySelector('#vcap').innerHTML = gl(sc.cap);
+  setProg((R.i) / R.V.scenes.length * 100);
+  R.playing = autoplay;
+  st.classList.toggle('vp', !autoplay);
+  P.querySelector('#vplay').textContent = autoplay ? 'Pause' : (R.i === 0 ? 'Play' : 'Play');
+  if (!autoplay) return;
+  let timeDone = false, speechDone = !(SPEECH && VOICE);
+  const go = () => { if (timeDone && speechDone && R && R.kind === 'watch' && R.playing) vAdvance(); };
+  R.vt = setTimeout(() => { timeDone = true; go(); }, sc.d * 1000);
+  if (SPEECH && VOICE) {
+    const t = sc.cap.replace(/→/g, ' to ').replace(/5′/g, "5 prime").replace(/[“”]/g, '');
+    const ut = new SpeechSynthesisUtterance(t);
+    ut.lang = 'en-US'; ut.rate = .95;
+    const v = speechSynthesis.getVoices().find(x => /^en(-|_)US/i.test(x.lang) && /Samantha|Google US|Aria|Jenny/i.test(x.name)) || speechSynthesis.getVoices().find(x => /^en/i.test(x.lang));
+    if (v) ut.voice = v;
+    ut.onend = ut.onerror = () => { speechDone = true; go(); };
+    speechSynthesis.speak(ut);
+  }
+}
+function vAdvance() {
+  if (R.i < R.V.scenes.length - 1) { R.i++; vScene(true); }
+  else { vStop(); finish({h:'Video done!', big:[[R.V.scenes.length, 'scenes']], xp:10, best:1, note:'Now try Learn or the Quiz for this unit.'}); }
+}
+function vPlay() {
+  const st = P.querySelector('#vs');
+  if (!R.playing && !R.started) { R.started = true; return vScene(true); }
+  if (R.playing) {
+    R.playing = false; st.classList.add('vp'); clearTimeout(R.vt); if (SPEECH) speechSynthesis.cancel();
+    P.querySelector('#vplay').textContent = 'Play';
+  } else { vScene(true); }
+}
+
 // ---------- explore ----------
 function explore() {
   R = {kind:'explore', sid:'nutrition', title:'Explore digestion'};
@@ -509,11 +559,15 @@ P.addEventListener('click', e => {
   if (!a) return;
   const k = a.dataset.act;
   if (k === 'close') return closeP();
-  if (k === 'again') { const f = R.again; R = null; return f(); }
+  if (k === 'again') { const f = R.again; if (R.kind === 'watch') vStop(); R = null; return f(); }
   if (k === 'pick') { if (R.kind === 'learn') { if (P.querySelector('.sheet.on')) return; R.sel = +a.dataset.v; P.querySelectorAll('.opt.sel').forEach(e => e.classList.remove('sel')); a.classList.add('sel'); const bl = P.querySelector('#bl'); if (bl) { bl.textContent = a.textContent; bl.classList.add('f'); } P.querySelector('[data-act=lcheck]').disabled = false; return; } return qPick(+a.dataset.v, a); }
   if (k === 'check') return qCheck();
   if (k === 'next') return ({quiz:qNext, sort:sNext, learn:lNext})[R.kind]();
   if (k === 'lnext') return lNext();
+  if (k === 'vplay') return vPlay();
+  if (k === 'vnext') { if (R.i < R.V.scenes.length - 1) { R.i++; R.started = true; vScene(true); } else vAdvance(); return; }
+  if (k === 'vprev') { if (R.i > 0) R.i--; R.started = true; return vScene(true); }
+  if (k === 'vvoice') { VOICE = !VOICE; try { localStorage.setItem('bela-voice', VOICE ? 'on' : 'off'); } catch (e) {} a.textContent = 'Voice: ' + (VOICE ? 'on' : 'off'); a.classList.toggle('on', VOICE); if (!VOICE && SPEECH) speechSynthesis.cancel(); return; }
   if (k === 'lcheck') return lCheck();
   if (k === 'flip') return a.classList.toggle('on');
   if (k === 'cgot') return cNext(true);
