@@ -1,0 +1,128 @@
+// Step-by-step "Learn" lessons for Nutrition (HUN 1201). Attached to units by id.
+(function () {
+const L = {
+basic: [
+{h:'What is a nutrient?', t:"A nutrient is something in food that your body needs to live, grow and stay healthy.\nThere are 6 classes: carbohydrates, lipids (fats), proteins, water, vitamins and minerals.\nAn essential nutrient is one your body cannot make (or cannot make enough of), so it MUST come from food."},
+{h:'Macro vs micro', t:"Macronutrients are needed in BIG amounts: carbohydrates, proteins, lipids and water.\nMicronutrients are needed in SMALL amounts: vitamins and minerals.\nMicronutrients give no calories, but you still cannot live without them."},
+{t:'fill', q:'Vitamins and minerals are ___ because we need only small amounts.', o:['micronutrients', 'macronutrients'], a:0, e:'Micro = small. Macro = big: carbs, proteins, lipids, water.'},
+{h:'Where do calories come from?', t:"Only 3 nutrients give energy (calories), plus alcohol:\nCarbohydrates = 4 kcal per gram\nProteins = 4 kcal per gram\nLipids (fats) = 9 kcal per gram\nAlcohol = 7 kcal per gram (but it is not a nutrient)\nFat has more than double the calories of carbs per gram."},
+{t:'mc', q:'Which gives the most calories per gram?', o:['Fat', 'Protein', 'Carbs'], a:0, e:'Fat = 9 kcal/g. Protein and carbs = 4 kcal/g.'},
+{h:'The DRIs (Dietary Reference Intakes)', t:"These are the official numbers for how much of each nutrient to eat.\nEAR (Estimated Average Requirement): meets the needs of 50% of healthy people.\nRDA (Recommended Dietary Allowance): meets the needs of almost everyone (97–98%). This is the goal.\nAI (Adequate Intake): used when there is not enough data for an RDA.\nUL (Tolerable Upper Intake Level): the most you can take safely. Above it, risk of harm."},
+{t:'fill', q:'The ___ is the highest daily amount that is still safe.', o:['UL', 'RDA', 'EAR'], a:0, e:'UL = Tolerable Upper Intake Level. The RDA is the goal; the EAR covers only half of people.'},
+{h:'Reading a food label', t:"% Daily Value (%DV) tells how much of a nutrient one serving gives, out of a 2,000-calorie day.\nQuick rule: 5% or less = LOW. 20% or more = HIGH.\nAlways check the serving size first: if you eat 2 servings, double everything."},
+{h:'How processed is the food? (NOVA)', t:"NOVA groups foods by processing:\nUnprocessed or minimally processed: fruit, eggs, plain milk.\nProcessed: natural food + salt, sugar or oil (cheese, canned fish).\nUltra-processed: heavily changed, with artificial colors or flavors (soda, cookies, chips).\nPhytochemicals are active plant compounds (like carotenoids and flavonoids) that may protect against heart disease and cancer."},
+{t:'mc', q:'A food with 25% Daily Value of fiber is:', o:['High in fiber', 'Low in fiber', 'Not a fiber food'], a:0, e:'20% or more = high. 5% or less = low.'}
+],
+digest: [
+{h:'The trip of food', t:"Mouth → esophagus → stomach → small intestine → large intestine.\nThe liver, gallbladder and pancreas are helpers: food never passes through them, but they send juices into the gut."},
+{h:'Mouth and esophagus', t:"Chewing breaks food into small pieces. Saliva has an enzyme that starts digesting starch.\nYou swallow a ball of food (bolus).\nIn the esophagus, peristalsis (waves of muscle squeezes) pushes the food down to the stomach."},
+{h:'The stomach', t:"The stomach mixes food with acid (HCl, hydrochloric acid). The mix is now called chyme.\nThe acid: kills germs, unfolds (denatures) proteins, activates pepsin (the protein enzyme), and helps iron absorption.\nThe stomach also makes intrinsic factor, needed to absorb vitamin B12."},
+{t:'fill', q:'Partly digested food that leaves the stomach is called ___.', o:['chyme', 'bile', 'bolus'], a:0, e:'Bolus = the ball you swallow. Bile = made by the liver.'},
+{h:'Small intestine: the star', t:"MOST digestion and absorption happen here.\nIts wall has folds, villi and microvilli: a huge surface to absorb nutrients.\nThe pancreas sends bicarbonate (to neutralize the acid) and enzymes (for carbs, fats and proteins).\nThe liver makes bile, the gallbladder stores it. Bile emulsifies fat: it breaks big fat drops into tiny ones."},
+{h:'Hormone messengers', t:"Secretin: tells the pancreas to release bicarbonate (against acid).\nCCK (cholecystokinin): tells the pancreas to release enzymes and the gallbladder to squeeze out bile (for fat)."},
+{t:'mc', q:'Which hormone tells the pancreas to send bicarbonate?', o:['Secretin', 'Insulin', 'Cholecystokinin'], a:0, e:'Secretin → bicarbonate. CCK → enzymes and bile.'},
+{h:'Large intestine', t:"It absorbs water and some minerals.\nGut bacteria live here. They ferment fiber and make some vitamins (like vitamin K).\nWhat is left leaves the body as feces."},
+{h:'Metabolism', t:"Metabolism = all the chemical reactions in the body.\nAnabolism: BUILDING bigger molecules. Uses energy.\nCatabolism: BREAKING molecules down. Releases energy.\nGluconeogenesis: making NEW glucose from amino acids, glycerol or lactic acid (not from fat's fatty acids).\nKetogenesis: making ketones from fat when glucose is very low.\nDeamination: removing nitrogen from an amino acid. It becomes urea, which leaves in urine."},
+{t:'fill', q:'Making new glucose from amino acids is called ___.', o:['gluconeogenesis', 'ketogenesis', 'glycogen breakdown'], a:0, e:'Gluco = glucose, neo = new, genesis = making.'}
+],
+carb: [
+{h:'Simple carbs', t:"Monosaccharides (1 sugar): glucose, fructose, galactose.\nDisaccharides (2 sugars):\nSucrose = glucose + fructose (table sugar)\nLactose = glucose + galactose (milk sugar)\nMaltose = glucose + glucose"},
+{t:'mc', q:'Lactose is made of glucose + ___.', o:['Galactose', 'Fructose', 'Another glucose'], a:0, e:'Lactose (milk sugar) = glucose + galactose.'},
+{h:'Complex carbs', t:"Polysaccharides are long chains of glucose.\nStarch: how PLANTS store carbs (grains, potatoes, beans).\nGlycogen: how HUMANS store carbs, in the liver and muscles. It lasts about 24 hours.\nFiber: plant carbs we cannot digest."},
+{h:'Two kinds of fiber', t:"Soluble fiber makes a gel. It lowers LDL (bad cholesterol) and blood sugar. Oats, beans, apples.\nInsoluble fiber adds bulk and keeps you regular. Wheat bran, whole wheat, vegetables.\nResistant starch acts like fiber and feeds gut bacteria: cooked and cooled rice, green bananas.\nGoal: about 25 g a day for women and 38 g for men."},
+{t:'fill', q:'Oats and beans lower cholesterol because they have ___ fiber.', o:['soluble', 'insoluble'], a:0, e:'Soluble fiber makes a gel that traps cholesterol. Insoluble adds bulk.'},
+{h:'Digesting carbs', t:"Mouth: saliva starts on starch.\nSmall intestine: pancreatic amylase and enzymes on the wall finish the job.\nLactose intolerance: not enough lactase, so lactose reaches the large intestine and bacteria ferment it, causing gas and bloating."},
+{h:'Blood sugar control', t:"After a meal, blood sugar goes UP → the pancreas releases insulin → glucose moves into cells → blood sugar goes down.\nBetween meals, blood sugar goes DOWN → the pancreas releases glucagon → the liver breaks glycogen → blood sugar goes up.\nInsulin lowers. Glucagon raises."},
+{t:'mc', q:'Which hormone RAISES blood sugar?', o:['Glucagon', 'Insulin', 'Cholecystokinin'], a:0, e:'Glucagon releases stored glycogen. Insulin lowers blood sugar.'},
+{h:'Glycemic index and sugar', t:"Glycemic index: how fast a food raises blood sugar. White bread is high, beans are low.\nReactive hypoglycemia: blood sugar drops too low after a fast spike.\nHFCS (high-fructose corn syrup) is made from corn starch and counts as added sugar.\nLimit added sugars to less than 10% of daily calories."},
+{h:'Diabetes', t:"Type 1: the immune system destroys the cells that make insulin. Needs insulin.\nType 2: cells stop responding well to insulin (insulin resistance). Linked to weight and inactivity. Most common type.\nCarbs should be 45–65% of daily calories."}
+],
+lip: [
+{h:'Three kinds of lipids', t:"Triglycerides: glycerol + 3 fatty acids. The main fat in food and in your body.\nPhospholipids: make cell membranes and work as emulsifiers (they mix fat and water). Lecithin is one.\nSterols: cholesterol (animals only) and plant sterols (which block cholesterol absorption)."},
+{t:'mc', q:'A triglyceride is glycerol + how many fatty acids?', o:['3', '2', '1'], a:0, e:'Tri = 3.'},
+{h:'Saturated vs unsaturated', t:"Saturated fat: no double bonds, straight chains, SOLID at room temperature (butter, fatty meat, coconut oil). Raises LDL.\nUnsaturated fat: has double bonds, bent chains, LIQUID at room temperature (olive oil, nuts, avocado). Better for the heart.\nMonounsaturated = 1 double bond. Polyunsaturated = 2 or more."},
+{h:'Trans fat', t:"Made when liquid oil is hydrogenated to make it solid.\nIt raises LDL AND lowers HDL. It is the worst fat for the heart."},
+{t:'fill', q:'The fat that raises LDL and lowers HDL is ___ fat.', o:['trans', 'omega-3', 'unsaturated'], a:0, e:'Trans fat does both bad things at once.'},
+{h:'Essential fatty acids', t:"Your body cannot make these, so they must come from food.\nOmega-3: lowers inflammation. Fatty fish, walnuts, chia, flaxseed.\nOmega-6: raises inflammation. Vegetable oils.\nMost people eat too much omega-6 and too little omega-3."},
+{h:'Digesting fat', t:"Fat does not mix with water, so the gut needs help.\nBile (from the gallbladder) emulsifies fat into small drops.\nLipase (from the pancreas) cuts triglycerides into fatty acids.\nMicelles carry the pieces to the intestine cells.\nInside, they are packed into chylomicrons, which travel through the lymph, then the blood."},
+{t:'mc', q:'Which carrier takes dietary fat from the intestine into the lymph?', o:['Chylomicron', 'High-density lipoprotein', 'Low-density lipoprotein'], a:0, e:'Chylomicrons carry fat from food. LDL and HDL move cholesterol.'},
+{h:'LDL and HDL', t:"LDL (low-density lipoprotein): the \"bad\" one. Takes cholesterol TO cells. Too much builds plaque in arteries.\nHDL (high-density lipoprotein): the \"good\" one. Brings cholesterol BACK to the liver.\nTip: L = Lousy, H = Healthy.\nFat should be 20–35% of daily calories; saturated fat under 10%."}
+],
+pro: [
+{h:'Amino acids', t:"Proteins are chains of amino acids.\nThere are 20 amino acids. 9 are essential: you must get them from food.\nEach amino acid has a nitrogen group. That nitrogen is what makes protein different from carbs and fats.\nA peptide bond links one amino acid to the next."},
+{t:'fill', q:'There are 20 amino acids, and ___ of them are essential.', o:['9', '11', '20'], a:0, e:'9 essential (from food). The other 11 the body can make.'},
+{h:'Shape is everything', t:"The order of amino acids decides how the protein folds.\nThe shape decides the job.\nDenaturation: heat, acid or alcohol unfold the protein. Cooking an egg and stomach acid both do this.\nSickle cell anemia: just ONE wrong amino acid changes the shape of hemoglobin."},
+{h:'Digesting protein', t:"Stomach: acid denatures the protein and pepsin starts cutting it.\nSmall intestine: enzymes from the pancreas cut it into single amino acids and small pieces.\nThey are absorbed into the blood and go to the liver."},
+{h:'What proteins do', t:"Build and repair tissue (muscle, skin, hair).\nEnzymes and hormones (like insulin).\nAntibodies for immunity.\nFluid balance and acid–base balance.\nTransport (hemoglobin carries oxygen).\nEnergy only as a last option."},
+{t:'mc', q:'When the body has enough carbs and fat, protein can be used for building. This is called:', o:['Protein sparing', 'Deamination of protein', 'Protein denaturation'], a:0, e:'Carbs and fat "spare" protein so it can build tissue.'},
+{h:'Protein quality', t:"Complete protein: has all 9 essential amino acids. Animal foods, soy and quinoa.\nIncomplete protein: missing one or more. Most plant foods.\nComplementary proteins: mix plant foods to cover all 9. Rice + beans is the classic.\nRDA: 0.8 g of protein per kg of body weight. Protein = 10–35% of calories."},
+{h:'Nitrogen balance', t:"Positive: you keep more nitrogen than you lose. You are building: growth, pregnancy, gaining muscle.\nNegative: you lose more than you keep. You are breaking down: starvation, burns, illness.\nWhen amino acids are burned, deamination removes the nitrogen → ammonia → urea → urine."},
+{t:'mc', q:'A pregnant woman is usually in:', o:['Positive nitrogen balance', 'Negative nitrogen balance', 'Zero nitrogen balance'], a:0, e:'She is building new tissue, so she keeps more nitrogen.'},
+{h:'Protein malnutrition', t:"Kwashiorkor: enough calories but too little PROTEIN. Swollen belly and legs (edema).\nMarasmus: too few CALORIES overall. Very thin, \"skin and bones\", no swelling."}
+],
+fsv: [
+{h:'Fat-soluble vitamins: A, D, E, K', t:"They dissolve in fat, so they are absorbed with fat (in micelles and chylomicrons).\nThey are STORED in the liver and fat tissue.\nBecause they are stored, too much can become toxic."},
+{h:'Vitamin A', t:"Jobs: vision in dim light, immunity, healthy skin and cell growth.\nFood: liver, eggs, milk. Beta-carotene (orange and dark green vegetables) is a provitamin the body turns into vitamin A.\nLow: night blindness, then xerophthalmia (permanent blindness).\nToo much: birth defects (it is teratogenic) and liver damage.\nToo much beta-carotene from food only turns the skin orange: harmless."},
+{t:'fill', q:'Too much vitamin A in pregnancy can cause birth defects. It is ___.', o:['teratogenic', 'antioxidant', 'provitamin'], a:0, e:'Teratogenic = can cause birth defects.'},
+{h:'Vitamin D', t:"Works like a hormone. Helps absorb calcium and keep it in the bones.\nSources: sunlight on the skin, fatty fish, fortified milk.\nLow in kids: rickets (soft, bent bones). Low in adults: osteomalacia (soft bones).\nPeople with dark skin, older adults and people with little sun are at higher risk."},
+{t:'mc', q:'Soft bones in ADULTS from low vitamin D is called:', o:['Osteomalacia', 'Rickets (soft bones)', 'Osteoporosis'], a:0, e:'Rickets = kids. Osteomalacia = adults.'},
+{h:'Vitamin E', t:"An antioxidant: it protects fats and cell membranes (and LDL) from damage.\nSources: vegetable oils, nuts, seeds.\nToo much: can cause bleeding, because it interferes with vitamin K."},
+{h:'Vitamin K', t:"Needed for blood clotting and for bones.\nSources: green leafy vegetables and the bacteria in your gut.\nNewborns get a vitamin K shot because their gut has no bacteria yet.\nLow: bleeding problems."},
+{t:'mc', q:'Which vitamin is made by your gut bacteria and helps blood clot?', o:['Vitamin K', 'Vitamin E', 'Vitamin A'], a:0, e:'K = Koagulation (clotting, in German).'}
+],
+wsv: [
+{h:'Water-soluble vitamins', t:"The B vitamins and vitamin C dissolve in water.\nThey are not stored much, so you need them often. Extra usually leaves in the urine.\nMany B vitamins are coenzymes: they help enzymes get energy from food."},
+{h:'Energy B vitamins', t:"Thiamin (B1): glucose metabolism and nerves. Low: beriberi. In alcoholism: Wernicke-Korsakoff syndrome.\nRiboflavin (B2): energy. Destroyed by light (that is why milk comes in opaque containers). Low: cracks at the mouth corners, swollen tongue.\nNiacin (B3): energy. The body can make it from tryptophan. Low: pellagra, the 4 Ds (dermatitis, diarrhea, dementia, death). Too much: flushing."},
+{t:'fill', q:'Pellagra, with the 4 Ds, comes from low ___.', o:['niacin', 'thiamin', 'folate'], a:0, e:'Niacin (B3). Thiamin = beriberi.'},
+{h:'B6, folate and B12', t:"B6 (pyridoxine): protein metabolism, makes neurotransmitters. Too much: nerve damage.\nFolate (B9): DNA and new cells. Low: neural tube defects in babies, macrocytic anemia (big red blood cells). Folic acid is the synthetic form and is absorbed better.\nB12: protects nerves (myelin) and helps make DNA. Only in animal foods. Needs intrinsic factor from the stomach.\nB6, B12 and folate break down homocysteine. High homocysteine raises heart disease risk."},
+{t:'mc', q:'A woman planning pregnancy should take folic acid to prevent:', o:['Neural tube defects', 'Night blindness in the baby', 'Scurvy in the newborn'], a:0, e:'The neural tube closes very early, often before she knows she is pregnant.'},
+{h:'Pernicious anemia', t:"The stomach makes too little intrinsic factor, so B12 cannot be absorbed.\nThis causes anemia and nerve damage.\nTreatment: B12 shots (to skip the gut).\nVegans also need a B12 source, because B12 is only in animal foods."},
+{h:'Vitamin C', t:"Makes collagen (skin, gums, blood vessels).\nAntioxidant.\nHelps you absorb iron from plants.\nLow: scurvy (bleeding gums, bruises, slow healing).\nSources: citrus, peppers, strawberries, broccoli."},
+{t:'mc', q:'Bleeding gums and bruises point to low:', o:['Vitamin C', 'Vitamin B6', 'Vitamin D'], a:0, e:'Scurvy = low vitamin C, because collagen is weak.'}
+],
+min: [
+{h:'Major vs trace minerals', t:"Major minerals: we need more than 100 mg a day. Calcium, phosphorus, magnesium, sodium, potassium, chloride, sulfur.\nTrace minerals: less than 100 mg a day. Iron, zinc, iodine, selenium, fluoride, chromium, copper."},
+{h:'Bone minerals', t:"Calcium: bones, nerves, muscle contraction, blood clotting. Needs vitamin D. Teens 1,300 mg, adults 1,000 mg a day.\nPhosphorus: the 2nd most common mineral in the body. Bones, DNA, ATP. Found in almost all foods.\nMagnesium: part of chlorophyll (green vegetables). Helps 300+ enzyme reactions and the heart rhythm."},
+{t:'mc', q:'Which mineral is part of chlorophyll?', o:['Magnesium', 'Iron', 'Phosphorus'], a:0, e:'Magnesium sits in the center of chlorophyll. That is why greens are rich in it.'},
+{h:'Electrolytes and water', t:"Sodium: the main electrolyte OUTSIDE cells. Limit 2,300 mg a day. Too much raises blood pressure.\nPotassium: the main electrolyte INSIDE cells. It lowers blood pressure. Vomiting can make it drop.\nOsmosis: water moves toward the side with more electrolytes.\nHyponatremia: low blood sodium from drinking too much plain water (for example, in long races)."},
+{t:'fill', q:'The main electrolyte inside cells is ___.', o:['potassium', 'sodium', 'phosphorus'], a:0, e:'Potassium = inside. Sodium = outside.'},
+{h:'Iron', t:"Iron is in hemoglobin, which carries oxygen in the blood.\nHeme iron (meat, fish) is absorbed best. Non-heme iron (plants) is absorbed better with vitamin C.\nLow: iron-deficiency anemia (tired, pale). It is the most common deficiency in the world.\nToo much: hemochromatosis, a genetic iron overload."},
+{h:'Other trace minerals', t:"Zinc: immunity, taste and smell, growth. Oysters are the top source.\nIodine: makes thyroid hormone. Low: goiter; in babies, cretinism. Iodized salt fixed this.\nSelenium: antioxidant, regenerates vitamin C. Brazil nuts.\nFluoride: prevents tooth decay. City tap water.\nChromium: helps insulin work better."},
+{t:'mc', q:'A goiter (swollen thyroid) comes from low:', o:['Iodine', 'Zinc', 'Selenium'], a:0, e:'Without iodine the thyroid cannot make its hormone, so it grows.'}
+],
+energy: [
+{h:'Energy in, energy out', t:"Energy balance = calories IN (food) vs calories OUT (body use).\nIn > out: weight gain. In < out: weight loss. In = out: weight stays the same."},
+{h:'How you burn calories', t:"BMR (basal metabolic rate): energy to keep you alive at rest (heart, breathing, brain). About 2/3 of daily calories. The biggest part.\nTEF (thermic effect of food): energy to digest food. 5–15%. Highest for protein.\nPhysical activity: exercise plus NEAT (non-exercise activity thermogenesis), like walking, fidgeting and standing. NEAT is mostly genetic."},
+{t:'mc', q:'The biggest part of the calories you burn each day is:', o:['BMR', 'TEF', 'Exercise'], a:0, e:'BMR is about 2/3 of the day.'},
+{h:'Hunger vs appetite', t:"Hunger: the physical NEED for food. Controlled by the hypothalamus in the brain.\nAppetite: the DESIRE to eat, from sight, smell, habits or emotions.\nSatiety: the feeling of being full and satisfied after eating."},
+{h:'Hormones of eating', t:"Ghrelin: made by the stomach. Raises appetite. It goes up when you sleep badly. (Ghrelin = growling.)\nLeptin: made by fat cells. Lowers appetite. (Leptin = lean.)\nCortisol: the stress hormone. Causes cravings and more belly fat.\nLPL (lipoprotein lipase): helps store fat. It rises after weight loss, which makes regaining easier."},
+{t:'fill', q:'The hormone from the stomach that makes you hungry is ___.', o:['ghrelin', 'leptin', 'insulin'], a:0, e:'Ghrelin = growling stomach. Leptin from fat cells lowers appetite.'},
+{h:'Body weight and fat', t:"BMI (body mass index) = weight (kg) ÷ height (m)².\nUnder 18.5 underweight. 18.5–24.9 normal. 25–29.9 overweight. 30 or more obese.\nBMI does not tell muscle from fat.\nVisceral fat (around the organs, apple shape) is more dangerous than fat under the skin on the hips (pear shape)."},
+{t:'mc', q:'Which shape carries more health risk?', o:['Apple (belly fat)', 'Pear (hip and thigh fat)', 'Both carry the same risk'], a:0, e:'Visceral fat around the organs raises heart disease and diabetes risk.'}
+],
+safety: [
+{h:'The danger zone', t:"Bacteria grow fastest between 40 °F and 140 °F.\nDo not leave food in this zone for more than 2 hours (1 hour if it is very hot outside).\nKeep cold food cold (40 °F or below) and hot food hot (140 °F or above)."},
+{h:'Safe cooking temperatures', t:"Poultry and leftovers: 165 °F\nGround meat: 160 °F\nSteaks and fish: 145 °F\nUse a food thermometer. Color is not a safe test."},
+{t:'mc', q:'What is the safe temperature for chicken?', o:['165 °F', '145 °F', '160 °F'], a:0, e:'Poultry and leftovers = 165 °F. Ground meat = 160 °F. Steak and fish = 145 °F.'},
+{h:'4 steps to stay safe', t:"Clean: wash hands and surfaces.\nSeparate: keep raw meat away from ready-to-eat food.\nCook: to the right temperature.\nChill: refrigerate food quickly."},
+{h:'Common germs', t:"Salmonella: raw chicken, eggs, unpasteurized milk. Diarrhea, fever, cramps.\nE. coli: undercooked ground beef. Bloody diarrhea; kidney failure in kids.\nListeria: deli meats and soft cheeses. Grows in the fridge. 10 times riskier in pregnancy.\nBotulism: home-canned food, and honey for babies under 1. Paralysis that starts in the head.\nNorovirus: shellfish, leafy greens. Strong vomiting, very contagious.\nHepatitis A: raw shellfish or a sick food handler. Jaundice about 1 month later."},
+{t:'fill', q:'Babies under 1 year should not eat honey because of ___.', o:['botulism', 'listeria', 'norovirus'], a:0, e:'Honey can carry botulism spores that a baby gut cannot fight.'},
+{h:'Toxins', t:"Aflatoxin: a mold toxin in peanuts and corn. It can cause liver cancer."},
+{h:'Food security', t:"Food insecurity: not having reliable access to enough healthy food.\nFood desert: an area with little access to fresh food, often with poor transportation.\nHelp programs:\nSNAP (Supplemental Nutrition Assistance Program): money for food. No hot foods or alcohol.\nWIC (Women, Infants and Children): food and education for pregnant or breastfeeding women and kids under 5.\nNSLP (National School Lunch Program): free or reduced-price school lunch.\nMeals on Wheels: home-delivered meals for homebound adults 60+, no income requirement."},
+{t:'mc', q:'Which program helps pregnant women and kids under 5?', o:['WIC', 'NSLP', 'SNAP'], a:0, e:'WIC = Women, Infants and Children.'}
+],
+life: [
+{h:'Pregnancy: the first trimester', t:"The first trimester is the critical period: the organs form. Damage here is permanent.\nNo extra calories are needed yet.\nFolic acid prevents neural tube defects.\nNo alcohol at all: alcohol causes FAS (fetal alcohol syndrome)."},
+{h:'Pregnancy calories and weight', t:"Extra calories: +0 in the 1st trimester, +340 in the 2nd, +450 in the 3rd.\nPica: craving non-food items (ice, dirt, clay). Check iron and zinc.\nGestational diabetes: high blood sugar during pregnancy. Screening is around month 6."},
+{t:'mc', q:'How many extra calories a day in the 2nd trimester?', o:['340', '450', '500'], a:0, e:'+0, then +340, then +450. Breastfeeding = +500.'},
+{h:'Breastfeeding', t:"Colostrum: the first milk (days 2–5). Full of antibodies and protein.\nExclusive breastfeeding is recommended for the first 6 months.\nThe mom needs about +500 kcal a day.\nBenefits for the baby: fewer infections and allergies. For the mom: faster recovery."},
+{h:'Babies and kids', t:"Nursing bottle syndrome: cavities from sleeping with a bottle of milk or juice.\nMilk anemia: kids who drink more than 700 ml of cow's milk a day fill up on milk, eat less iron and get iron deficiency.\nKids need small, frequent meals and a variety of foods."},
+{t:'fill', q:'Too much cow\'s milk in a child can cause ___.', o:['milk anemia', 'pica (non-food cravings)', 'scurvy in children'], a:0, e:'Milk is low in iron and fills them up, so they eat less iron-rich food.'},
+{h:'College years', t:"The \"freshman 15\" is a myth: the real average gain is about 2–5 kg, not 15 lb.\nCommon problems: skipping breakfast, late-night eating, alcohol and stress eating."},
+{h:'Older adults', t:"They need FEWER calories but the SAME or MORE nutrients.\nSarcopenia: muscle loss with age. Treat with resistance training and protein.\nAnorexia of aging: low appetite and skipped meals, leading to falls and muscle loss.\nNeeds go up for vitamin D, calcium and B12 (less stomach acid means less B12 absorbed)."},
+{t:'mc', q:'The best way to fight sarcopenia is:', o:['Lifting weights + protein', 'Lots of rest and less moving', 'Eating less protein each day'], a:0, e:'Muscle loss is slowed by using the muscles and eating protein.'}
+]
+};
+const S = window.SUBJECTS && window.SUBJECTS.nutrition;
+if (S) S.units.forEach(u => { if (L[u.id]) u.learn = L[u.id]; });
+})();

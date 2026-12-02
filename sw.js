@@ -1,6 +1,6 @@
 // Offline cache. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'bela-studies-2026-12-03b';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data/glossary.js', 'data/nutrition.js', 'data/biology.js', 'data/videos.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'bela-studies-2026-12-03d';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data/glossary.js', 'data/nutrition.js', 'data/nutrition-learn.js', 'data/biology.js', 'data/vlib.js', 'data/videos.js', 'data/videos-bio.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

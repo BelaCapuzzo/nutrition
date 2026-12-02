@@ -43,13 +43,24 @@ ${ladder(40, 150, 'ATGCCTTAA', 0, [0, 9])}
 <g ${an('popIn', .6, 2.6)}><path d="M58 70v34" stroke="#f4efe2" stroke-width="4" marker-end=""/><path d="M50 96l8 12l8-12" fill="#f4efe2"/><text x="58" y="62" class="vs" fill="#f4efe2">promoter</text></g>
 <g ${an('slideR', 1.8, .4)}>${pol(330, 240, 1)}</g>
 <text x="330" y="292" class="vs" fill="#f4efe2" ${an('fadeIn', .5, 2)}>RNA polymerase</text>`)},
-{d: 10, cap: "It opens the DNA and reads the bottom strand (the template). It builds a matching mRNA: A pairs with U (not T), T with A, G with C, and C with G.", svg: () => {
-  const m = 'AUGCCUUAA'.split('');
-  return sv(purple, `${ladder(40, 110, 'ATGCCTTAA', .4)}
-  <text x="200" y="104" class="vs" fill="#f4efe2" ${an('fadeIn', .5, 1.4)}>template strand (read by the enzyme)</text>
-  <g>${m.map((b, i) => `<g ${an('popIn', .4, 1.8 + i * .55)}><rect x="${44 + i * 34}" y="${196}" width="26" height="28" rx="6" fill="${BASE[b]}"/><text x="${57 + i * 34}" y="216" class="vb">${b}</text></g>`).join('')}</g>
-  <g ${an('fadeIn', .5, 1.6)}><rect x="40" y="230" width="${9 * 34}" height="8" rx="4" fill="#f7d96b"/><text x="200" y="272" class="vl" fill="#f7d96b">new mRNA: AUG CCU UAA</text></g>
-  <g style="--dx:380px;animation:shift 5.4s 1.8s both">${pol(40, 196, .62)}</g>`);
+{d: 11, cap: "The partner rule: each letter has ONE partner. In RNA there is no T, so U takes its place. T pairs with A, A pairs with U, C pairs with G, G pairs with C.", svg: () => {
+  const pr = [['T', 'A'], ['A', 'U'], ['C', 'G'], ['G', 'C']];
+  return sv(purple, `<text x="200" y="40" class="vl" fill="#f2c94c" ${an('fadeIn', .5, .2)}>DNA letter → its RNA partner</text>
+  <text x="110" y="78" class="vs" fill="#f4efe2">DNA</text><text x="290" y="78" class="vs" fill="#f7d96b">RNA</text>
+  ${pr.map((q, i) => `<g ${an('popIn', .5, .8 + i * 1.3)}><rect x="86" y="${92 + i * 48}" width="48" height="38" rx="9" fill="${BASE[q[0]]}"/><text x="110" y="${118 + i * 48}" class="vb">${q[0]}</text>
+  <path d="M150 ${111 + i * 48}h86" stroke="#f4efe2" stroke-width="4" stroke-dasharray="7 6"/><path d="M236 ${103 + i * 48}l14 8l-14 8z" fill="#f4efe2"/>
+  <rect x="266" y="${92 + i * 48}" width="48" height="38" rx="9" fill="${BASE[q[1]]}"/><text x="290" y="${118 + i * 48}" class="vb">${q[1]}</text></g>`).join('')}
+  <g ${an('popIn', .6, 6.4)}><rect x="322" y="146" width="70" height="26" rx="13" fill="#f2c94c"/><text x="357" y="164" class="vs" style="fill:#2a2104">no T!</text></g>`);
+}},
+{d: 12, cap: "The enzyme reads ONLY the bottom strand (the template) and writes the partner of each letter: T gives A, A gives U, C gives G, G gives C. So TAC GGA ATT becomes AUG CCU UAA.", svg: () => {
+  const m = 'AUGCCUUAA'.split(''), t = 'TACGGAATT'.split('');
+  return sv(purple, `${ladder(40, 110, 'ATGCCTTAA', .4).replace(/<g [^>]*up22[^>]*>/, '<g style="animation:up22 1.2s .4s both;opacity:.3">')}
+  <text x="200" y="40" class="vs" fill="#f4efe2" ${an('fadeIn', .5, 1.4)}>top strand: not used this time</text>
+  <g ${an('fadeIn', .5, 1.6)}><rect x="34" y="132" width="${9 * 34 + 12}" height="44" rx="10" fill="none" stroke="#f2c94c" stroke-width="3"/><text x="370" y="150" class="vs" fill="#f2c94c">read</text><text x="370" y="166" class="vs" fill="#f2c94c">this</text></g>
+  ${m.map((b, i) => `<g ${an('popIn', .4, 2.2 + i * .6)}><path d="M${57 + i * 34} 178v16" stroke="#f2c94c" stroke-width="3" stroke-dasharray="4 3"/><rect x="${44 + i * 34}" y="${196}" width="26" height="28" rx="6" fill="${BASE[b]}"/><text x="${57 + i * 34}" y="216" class="vb">${b}</text></g>`).join('')}
+  <g ${an('fadeIn', .5, 2)}><rect x="40" y="230" width="${9 * 34}" height="8" rx="4" fill="#f7d96b"/></g>
+  <g ${an('fadeIn', .6, 7.8)}><text x="200" y="262" class="vs" fill="#f4efe2">T→A · A→U · C→G · G→C</text><text x="200" y="288" class="vl" fill="#f7d96b">new mRNA: AUG CCU UAA</text></g>
+  <g style="--dx:310px;animation:shift 5.4s 2.2s both">${pol(40, 196, .62)}</g>`);
 }},
 {d: 10, cap: "Before leaving the nucleus, the mRNA is edited. Introns are cut out and exons are kept. It also gets a 5′ cap and a poly-A tail.", svg: () => sv(purple, `
 <g><rect x="40" y="135" width="100" height="30" rx="8" fill="#f7d96b"/><text x="90" y="156" class="vs" fill="#2a2104">exon</text></g>
