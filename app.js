@@ -12,6 +12,16 @@ const NOTE = {mouth:'Chewing plus salivary amylase starts breaking down starch.'
 const ORDER = ['mouth','eso','stomach','liver','gall','panc','small','large'];
 const LBL = {mouth:[40,58,'e',137,58],eso:[262,96,'s',152,96],liver:[40,140,'e',90,140],gall:[40,190,'e',112,178],stomach:[262,160,'s',215,160],panc:[262,214,'s',205,212],small:[262,290,'s',184,290],large:[40,300,'e',100,300]};
 const ART = {
+atom:`<circle cx="100" cy="100" r="16" fill="#e5533d"/><circle cx="108" cy="94" r="10" fill="#f2c94c"/><g fill="none" stroke="#f4efe2" stroke-width="5"><ellipse cx="100" cy="100" rx="78" ry="28"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(120 100 100)"/></g><circle cx="178" cy="100" r="8" fill="#9fd3e6"/><circle cx="61" cy="33" r="8" fill="#9fd3e6"/><circle cx="61" cy="167" r="8" fill="#9fd3e6"/>`,
+chain:`<g stroke="#f4efe2" stroke-width="7">${[[40,120,75,80],[75,80,115,120],[115,120,150,80],[75,80,75,40],[150,80,150,40]].map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</g>${[[40,120],[75,80],[115,120],[150,80]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="17" fill="#4b4f4d" stroke="#f4efe2" stroke-width="4"/>`).join('')}<circle cx="75" cy="36" r="12" fill="#e5533d"/><circle cx="150" cy="36" r="12" fill="#9fd3e6"/><circle cx="115" cy="158" r="11" fill="#f4efe2"/>`,
+membrane:`${[0,1,2,3,4,5,6].map(i=>`<circle cx="${28+i*24}" cy="66" r="11" fill="#f2c94c"/><path d="M${24+i*24} 76v28M${32+i*24} 76v28" stroke="#f4efe2" stroke-width="4"/><circle cx="${28+i*24}" cy="146" r="11" fill="#f2c94c"/><path d="M${24+i*24} 136v-28M${32+i*24} 136v-28" stroke="#f4efe2" stroke-width="4"/>`).join('')}<rect x="88" y="52" width="30" height="108" rx="14" fill="#e5533d"/>`,
+mito:`<ellipse cx="100" cy="100" rx="84" ry="52" fill="#e7837a" stroke="#b33a28" stroke-width="5"/><path d="M30 100q12-34 24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#f4efe2" stroke-width="6" stroke-linejoin="round"/>`,
+leaf:`<path d="M36 164q-6-120 128-128q8 128-128 128z" fill="#4fa34a"/><path d="M36 164l110-110M70 130l-4-34M96 104l-4-36M70 130l34 2M96 104l34 2" stroke="#cfe58a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="160" cy="40" r="18" fill="#f2c94c"/>`,
+divide:`<path d="M100 30c-40 0-66 30-66 70s26 70 66 70" fill="#cdb8f5" stroke="#7a5cc7" stroke-width="5"/><path d="M100 30c40 0 66 30 66 70s-26 70-66 70" fill="#cdb8f5" stroke="#7a5cc7" stroke-width="5"/><path d="M100 36v128" stroke="#7a5cc7" stroke-width="5" stroke-dasharray="8 6"/><g stroke="#e5533d" stroke-width="9" stroke-linecap="round"><path d="M58 80l16 16M74 80l-16 16M126 80l16 16M142 80l-16 16"/></g><g stroke="#4fb3d9" stroke-width="9" stroke-linecap="round"><path d="M60 118l12 20M72 118l-12 20M128 118l12 20M140 118l-12 20"/></g>`,
+pea:`<path d="M24 120q76-80 152 0q-76 60-152 0z" fill="#8fc45a" stroke="#4fa34a" stroke-width="5"/>${[56,86,116,146].map(x=>`<circle cx="${x}" cy="112" r="15" fill="#cfe58a" stroke="#4fa34a" stroke-width="3"/>`).join('')}`,
+dna:`<path d="M62 20q76 40 0 80t0 80M138 20q-76 40 0 80t0 80" fill="none" stroke="#f4efe2" stroke-width="7"/>${[40,60,80,120,140,160].map((y,i)=>`<line x1="${[78,96,104,96,78,96][i]}" y1="${y}" x2="${[122,104,96,104,122,104][i]}" y2="${y}" stroke="${['#e5533d','#f2c94c','#9fd3e6','#8fc45a','#e5533d','#f2c94c'][i]}" stroke-width="7" stroke-linecap="round"/>`).join('')}`,
+dict:`<rect x="40" y="26" width="120" height="148" rx="12" fill="#e5533d"/><rect x="52" y="26" width="108" height="148" rx="8" fill="#f4efe2"/><text x="106" y="112" font-size="54" font-weight="900" text-anchor="middle" fill="#17402a" font-family="ui-rounded,Nunito,sans-serif">Aa</text><path d="M70 136h72" stroke="#9aa59d" stroke-width="6" stroke-linecap="round"/>`,
+book:`<path d="M100 50q-36-22-72-10v120q36-12 72 10z" fill="#f4efe2"/><path d="M100 50q36-22 72-10v120q-36-12-72 10z" fill="#9fd3e6"/><path d="M44 70q24-6 44 4M44 94q24-6 44 4M44 118q24-6 44 4" stroke="#9aa59d" stroke-width="5" stroke-linecap="round" fill="none"/>`,
 bread:`<ellipse cx="100" cy="168" rx="70" ry="9" fill="#000" opacity=".25"/><path d="M34 120q0-44 66-48q66 4 66 48v40H34z" fill="#b8733a"/><path d="M38 118q0-38 62-42q62 4 62 42q-30-8-62-8t-62 8z" fill="#d99a5b"/><path d="M62 92l12 18M92 84l10 20M122 86l8 20" stroke="#8a4f22" stroke-width="5" stroke-linecap="round"/><path d="M150 70q14-30 6-52M156 40l10-8M154 52l12-4M152 62l-10-6M156 30l-10-8" stroke="#f2c94c" stroke-width="5" stroke-linecap="round" fill="none"/>`,
 avo:`<ellipse cx="100" cy="172" rx="62" ry="9" fill="#000" opacity=".25"/><path d="M100 22c34 0 52 40 54 78c3 44-24 66-54 66s-57-22-54-66c2-38 20-78 54-78z" fill="#2f5a22"/><path d="M100 34c27 0 42 34 44 66c2 36-19 56-44 56s-46-20-44-56c2-32 17-66 44-66z" fill="#cfe58a"/><circle cx="100" cy="112" r="26" fill="#7a4a25"/><circle cx="92" cy="104" r="7" fill="#a56a3a"/>`,
 egg:`<ellipse cx="100" cy="166" rx="74" ry="10" fill="#000" opacity=".25"/><path d="M40 112c-8-30 22-56 52-48c18-20 58-10 62 16c24 8 22 52-6 58c-14 18-58 20-76 6c-26 4-42-14-32-32z" fill="#f7f3ea"/><circle cx="104" cy="112" r="28" fill="#f2b53c"/><circle cx="94" cy="102" r="8" fill="#fbd77d"/>`,
@@ -38,6 +48,35 @@ order:`${[0,1,2].map(i=>`<rect x="40" y="${30+i*50}" width="120" height="36" rx=
 quiz:`<circle cx="100" cy="100" r="74" fill="#f4efe2"/><path d="M78 78q0-26 24-26q22 0 22 22q0 14-14 20q-10 6-10 18v6" fill="none" stroke="#17402a" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="146" r="8" fill="#17402a"/>`
 };
 const art = k => `<svg viewBox="0 0 200 200" aria-hidden="true">${ART[k] || ART.quiz}</svg>`;
+
+// ---------- glossary ----------
+const GL = (window.GLOSSARY || []).slice().sort((a, b) => a[0].localeCompare(b[0]));
+const GMAP = new Map();
+GL.forEach((e, i) => [e[0]].concat(e[1].split(',').map(x => x.trim()).filter(Boolean)).forEach(f => { if (!GMAP.has(f.toLowerCase())) GMAP.set(f.toLowerCase(), i); }));
+const GRE = GMAP.size ? new RegExp('(^|[^A-Za-z])(' + [...GMAP.keys()].sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z])', 'gi') : null;
+function gl(html) {
+  if (!GRE || !html) return html || '';
+  const used = new Set();
+  return String(html).split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part.replace(GRE, (m, pre, w) => {
+    const i = GMAP.get(w.toLowerCase());
+    if (i == null || used.has(i)) return m;
+    used.add(i);
+    return `${pre}<span class="gw" role="button" tabindex="0" data-gw="${i}">${w}</span>`;
+  })).join('');
+}
+function gEntry(e) {
+  return `<h3>${e[0]}</h3>${e[1] ? `<p class="forms">${e[1]}</p>` : ''}<p class="easy"><b>Easy English:</b> ${e[2]}</p><p class="ptw"><b>Português:</b> ${e[3]}</p>${e.slice(4).filter(Boolean).map(x => `<p class="exs">“${x}”</p>`).join('')}`;
+}
+function gpop(i) {
+  const m = document.createElement('div');
+  m.className = 'menu gpop';
+  m.innerHTML = `<div class="box" role="dialog" aria-label="${GL[i][0]}">${gEntry(GL[i])}<button class="check" data-gclose>Got it</button></div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-gclose]')) m.remove(); });
+  document.body.appendChild(m);
+  m.querySelector('[data-gclose]').focus({preventScroll:true});
+}
+document.addEventListener('click', e => { const w = e.target.closest('.gw'); if (w) { e.stopPropagation(); e.preventDefault(); gpop(+w.dataset.gw); } }, true);
+document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.gw'); if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gpop(+w.dataset.gw); } });
 
 // ---------- storage ----------
 const KEY = 'bela-studies-v1';
@@ -77,10 +116,10 @@ const app = document.getElementById('app');
 const P = document.getElementById('play');
 let R = null;
 
-function route() { const h = location.hash.slice(1); return SUBJ[h] ? h : ''; }
+function route() { const h = location.hash.slice(1); return SUBJ[h] || h === 'dictionary' ? h : ''; }
 function render() {
   const sid = route();
-  if (sid) subjectPage(sid); else homePage();
+  if (sid === 'dictionary') dictPage(); else if (sid) subjectPage(sid); else homePage();
 }
 function unitsDone(sid) { const s = SUBJ[sid]; if (!s) return 0; const b = ps(sid).best; return s.units.filter(u => b[u.id + ':quiz']).length; }
 
@@ -92,6 +131,7 @@ function homePage() {
     const d = unitsDone(f.id), n = s.units.length;
     return `<button class="folder" style="--f:${f.c}" data-go="${f.id}">${art(f.art)}<strong>${f.name}</strong><small>${f.code} · ${d}/${n} units</small><span class="meter"><i style="width:${d / n * 100}%"></i></span></button>`;
   }).join('')}</div>
+  <button class="dictbtn" data-go="dictionary">${art('dict')}<span><strong>Dictionary</strong>Look up any hard word: easy English, Portuguese and examples. Works offline.</span></button>
   <p class="tip" id="tip">Works offline: add this page to your Home Screen and open it once with internet. After that it opens on a plane too.</p></div>`;
 }
 
@@ -99,23 +139,23 @@ function subjectPage(sid) {
   const s = SUBJ[sid], b = ps(sid).best;
   const acts = [];
   if (s.body) acts.push(['body', 'Body map'], ['explore', 'Explore digestion']);
-  acts.push(['tf', 'True or false'], ['cases', 'Patient cases']);
-  if (s.calc) acts.push(['calc', 'Calculations']);
-  acts.push(['mix', 'Mixed review']);
-  const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix'};
+  acts.push(['tf', 'True or false'], ['cases', s.body ? 'Patient cases' : 'Case stories']);
+  if (s.calc) acts.push(['calc', s.calc === 'bio' ? 'Practice problems' : 'Calculations']);
+  acts.push(['mix', 'Mixed review'], ['dict', 'Dictionary']);
+  const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', dict:'dict'};
   app.innerHTML = `<div class="wrap"><button class="backbtn" data-go="">‹ All subjects</button>
   <div class="top"><div><h1>${s.name}</h1><p class="sub">${s.code} · ${s.units.length} units</p></div><div class="xp"><b>★</b>${fmt(ps(sid).xp)} XP</div></div>
   <div class="acts">${acts.map(([k, l]) => `<button class="act" data-sact="${k}">${art(icon[k])}${l}</button>`).join('')}</div>
-  ${s.units.map((u, i) => `<div class="unit"><small>Unit ${i + 1} · ${u.mod}</small><span>${u.name}</span></div><div class="nodes"><button class="node${b[u.id + ':quiz'] ? ' done' : ''}" style="--u:${u.c}" data-unit="${i}" aria-label="Open ${u.name}">${art(u.art)}</button><p>${u.qs.length} questions · ${u.cards.length} cards · ${u.games.length} games</p></div>`).join('')}
+  ${s.units.map((u, i) => `<div class="unit"><small>Unit ${i + 1} · ${u.mod}</small><span>${u.name}</span></div><div class="nodes"><button class="node${b[u.id + ':quiz'] ? ' done' : ''}" style="--u:${u.c}" data-unit="${i}" aria-label="Open ${u.name}">${art(u.art)}</button><p>${u.learn ? 'Learn · ' : ''}${u.qs.length} questions · ${u.cards.length} cards · ${u.games.length} games</p></div>`).join('')}
   <div style="text-align:center"><button class="reset" data-reset="${sid}">Reset ${s.name} progress</button></div></div>`;
 }
 
 function unitMenu(sid, ui) {
   const u = SUBJ[sid].units[ui], b = ps(sid).best;
   const gname = {match:'Match pairs', sort:'Sort it', order:'Put in order'};
-  const items = [['quiz', 'quiz', 'Lesson', `${u.qs.length} questions`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${u.qs.length}` : ''],
+  const items = (u.learn ? [['learn', 'book', 'Learn', 'Start here: the lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${u.qs.length} questions`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${u.qs.length}` : ''],
     ['cards', 'cards', 'Flashcards', `${u.cards.length} cards`, b[u.id + ':cards'] ? '✓' : '']]
-    .concat(u.games.map((g, gi) => ['g' + gi, g.type, g.title, gname[g.type], b[u.id + ':g' + gi] ? '✓' : '']));
+    .concat(u.games.map((g, gi) => ['g' + gi, g.type, g.title, gname[g.type], b[u.id + ':g' + gi] ? '✓' : ''])));
   const m = document.createElement('div');
   m.className = 'menu';
   m.innerHTML = `<div class="box" role="dialog" aria-label="${u.name}"><h3>${u.name}</h3><p>${u.mod}</p>${items.map(([k, ic, t, sub, done]) => `<button class="mi" data-mi="${k}">${art(ic)}<span><strong>${t}</strong><small>${sub}</small></span><em>${done}</em></button>`).join('')}</div>`;
@@ -123,7 +163,8 @@ function unitMenu(sid, ui) {
     if (e.target === m) return m.remove();
     const it = e.target.closest('[data-mi]'); if (!it) return;
     m.remove(); const k = it.dataset.mi;
-    if (k === 'quiz') quiz(sid, shuf(u.qs.map(q => ({...q, art:u.art}))), u.name, u.id + ':quiz');
+    if (k === 'learn') learn(sid, u);
+    else if (k === 'quiz') quiz(sid, shuf(u.qs.map(q => ({...q, art:u.art}))), u.name, u.id + ':quiz');
     else if (k === 'cards') cards(sid, u.cards, u.name, u.id + ':cards');
     else { const gi = +k.slice(1), g = u.games[gi]; ({match, sort:sortG, order:orderG})[g.type](sid, g, g.title, u.id + ':' + k); }
   });
@@ -137,7 +178,8 @@ function subjAct(sid, k) {
   if (k === 'explore') explore();
   if (k === 'tf') tf(sid);
   if (k === 'cases') quiz(sid, shuf(s.cases.map(c => ({...c, t:'mc'}))).slice(0, 8), 'Patient cases', 'cases');
-  if (k === 'calc') quiz(sid, calcItems(8), 'Calculations', 'calc');
+  if (k === 'calc') quiz(sid, s.calc === 'bio' ? bioCalc(8) : calcItems(8), s.calc === 'bio' ? 'Practice problems' : 'Calculations', 'calc');
+  if (k === 'dict') location.hash = 'dictionary';
   if (k === 'mix') quiz(sid, shuf(s.units.flatMap(u => u.qs.map(q => ({...q, art:u.art})))).slice(0, 15), 'Mixed review', 'mix');
 }
 
@@ -150,8 +192,8 @@ const PRAISE = ['Correct!', 'Nicely done!', 'You got it!', 'Great job!'];
 function sheet(ok, msg) {
   const sh = P.querySelector('#sh');
   sh.className = 'sheet ' + (ok ? 'ok' : 'bad');
-  sh.innerHTML = `<h3>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Incorrect'}</h3><p>${msg}</p><button data-act="next">Continue</button>`;
-  P.querySelectorAll('[data-act=check],.grp').forEach(b => b.disabled = true);
+  sh.innerHTML = `<h3>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Incorrect'}</h3><p>${gl(msg)}</p><button data-act="next">Continue</button>`;
+  P.querySelectorAll('[data-act=check],[data-act=lcheck],.grp').forEach(b => b.disabled = true);
   requestAnimationFrame(() => sh.classList.add('on'));
   sh.querySelector('button').focus({preventScroll:true});
 }
@@ -159,20 +201,20 @@ function finish(o) {
   addXP(R.sid, o.xp);
   if (R.key && o.best != null) setBest(R.sid, R.key, o.best);
   R.done = true;
-  open(bar(100) + `<div class="end"><h2>${o.h}</h2><p>${R.title}</p><div class="stats">${o.big.map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('')}<div><b>+${o.xp}</b>XP</div></div>${o.missed && o.missed.length ? `<h3>Review what you missed</h3>${o.missed.map(m => `<div class="miss"><strong>${m.h}</strong>${m.e || ''}</div>`).join('')}` : (o.note ? `<p>${o.note}</p>` : '')}<button class="check" data-act="close">Done</button>${R.again ? '<button class="ghost" data-act="again">Play again</button>' : ''}</div>`);
+  open(bar(100) + `<div class="end"><h2>${o.h}</h2><p>${R.title}</p><div class="stats">${o.big.map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('')}<div><b>+${o.xp}</b>XP</div></div>${o.missed && o.missed.length ? `<h3>Review what you missed</h3>${o.missed.map(m => `<div class="miss"><strong>${m.h}</strong>${gl(m.e || '')}</div>`).join('')}` : (o.note ? `<p>${o.note}</p>` : '')}<button class="check" data-act="close">Done</button>${R.again ? '<button class="ghost" data-act="again">Play again</button>' : ''}</div>`);
 }
 
 // ---------- quiz ----------
 function quiz(sid, items, title, key) {
   if (!items.length) return;
-  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, calcItems(8), title, key) : quiz(sid, shuf(items), title, key)};
+  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, SUBJ[sid].calc === 'bio' ? bioCalc(8) : calcItems(8), title, key) : quiz(sid, shuf(items), title, key)};
   qShow();
 }
 function qShow() {
   const q = R.queue[R.i], tap = q.t === 'tap'; R.sel = null;
   const ord = tap ? [] : shuf(q.o.map((_, i) => i));
-  const stage = tap ? body({tap:1}) : q.s ? `<div class="story"><span>Case</span><p>${q.s}</p></div>` : art(q.art || 'quiz');
-  const qt = q.t === 'fill' ? q.q.replace('___', '<span class="blank" id="bl">&nbsp;</span>') : q.q;
+  const stage = tap ? body({tap:1}) : q.s ? `<div class="story"><span>Case</span><p>${gl(q.s)}</p></div>` : art(q.art || 'quiz');
+  const qt = q.t === 'fill' ? gl(q.q).replace('___', '<span class="blank" id="bl">&nbsp;</span>') : gl(q.q);
   open(bar(R.right / R.total * 100) + `<div class="stage">${stage}</div><div class="panel"><p class="q">${qt}</p>${tap ? '<p class="hint">Tap an organ on the body.</p>' : `<div class="opts">${ord.map(i => `<button class="opt" data-act="pick" data-v="${i}">${q.o[i]}</button>`).join('')}</div>`}<button class="check" data-act="check" disabled>Check</button></div><div class="sheet" id="sh"></div>`);
 }
 function qPick(v, el) {
@@ -207,7 +249,7 @@ function cards(sid, list, title, key) {
 }
 function cShow() {
   const c = R.queue[R.i];
-  open(bar(R.known / R.total * 100) + `<div class="cardwrap"><button class="flip" data-act="flip" aria-label="Flip card"><div class="face front"><small>${R.title}</small><span>${c[0]}</span><em>Tap to flip</em></div><div class="face back"><small>${c[0]}</small><span>${c[1]}</span></div></button></div><div class="panel two"><button class="ghost" data-act="cagain">Again</button><button class="check" data-act="cgot">Got it</button></div>`);
+  open(bar(R.known / R.total * 100) + `<div class="cardwrap"><button class="flip" data-act="flip" aria-label="Flip card"><div class="face front"><small>${R.title}</small><span>${c[0]}</span><em>Tap to flip</em></div><div class="face back"><small>${c[0]}</small><span>${gl(c[1])}</span></div></button></div><div class="panel two"><button class="ghost" data-act="cagain">Again</button><button class="check" data-act="cgot">Got it</button></div>`);
 }
 function cNext(got) {
   if (got) R.known++; else R.queue.push(R.queue[R.i]);
@@ -347,6 +389,96 @@ function calcItems(n) {
   return out;
 }
 
+
+// ---------- learn ----------
+function learn(sid, u) {
+  R = {kind:'learn', sid, title:u.name, key:u.id + ':learn', u, steps:u.learn, i:0, right:0, checks:0, xp:0, again:() => learn(sid, u)};
+  lShow();
+}
+function lShow() {
+  const st = R.steps[R.i], pct = R.i / R.steps.length * 100;
+  if (st.q) {
+    R.sel = null;
+    const ord = shuf(st.o.map((_, i) => i));
+    const qt = st.t === 'fill' ? gl(st.q).replace('___', '<span class="blank" id="bl">&nbsp;</span>') : gl(st.q);
+    open(bar(pct) + `<div class="lcard"><p class="lcheck">Quick check</p><p class="q">${qt}</p><div class="opts">${ord.map(i => `<button class="opt" data-act="pick" data-v="${i}">${st.o[i]}</button>`).join('')}</div></div><div class="panel"><button class="check" data-act="lcheck" disabled>Check</button></div><div class="sheet" id="sh"></div>`);
+    return;
+  }
+  const lines = st.t.split('\n');
+  open(bar(pct) + `<div class="lcard"><div class="lart">${art(st.art || R.u.art)}</div><p class="lstep">${R.u.mod} · Step ${R.i + 1} of ${R.steps.length}</p><h2>${st.h}</h2>${lines.map(l => `<p>${gl(l)}</p>`).join('')}<p class="hint2">Tap an underlined word to see what it means.</p></div><div class="panel"><button class="check" data-act="lnext">Continue</button></div>`);
+  P.querySelector('.lcard').scrollTop = 0;
+}
+function lCheck() {
+  const st = R.steps[R.i], ok = R.sel === st.a;
+  R.checks++; if (ok) { R.right++; R.xp += 5; }
+  sheet(ok, (ok ? '' : `Answer: <b>${st.o[st.a]}</b>. `) + st.e);
+}
+function lNext() {
+  R.i++;
+  if (R.i < R.steps.length) return lShow();
+  finish({h:'Lesson learned!', big:[[R.steps.filter(s => !s.q).length, 'ideas'], [`${R.right}/${R.checks}`, 'checks']], xp:R.xp + 15, best:1, note:'Next: try the Quiz and the Flashcards for this unit.'});
+}
+
+// ---------- dictionary ----------
+function dictPage() {
+  app.innerHTML = `<div class="wrap"><button class="backbtn" data-go="">‹ All subjects</button><div class="top"><div><h1>Dictionary</h1><p class="sub">${GL.length} words · easy English, Portuguese and examples</p></div></div>
+  <input class="search" id="dq" type="search" placeholder="Search a word (English or Portuguese)" autocomplete="off" aria-label="Search the dictionary">
+  <div id="dl" class="dlist"></div></div>`;
+  const draw = () => {
+    const q = (document.getElementById('dq').value || '').trim().toLowerCase();
+    const list = GL.filter(e => !q || e.slice(0, 4).join(' ').toLowerCase().includes(q));
+    document.getElementById('dl').innerHTML = list.length ? list.map(e => `<details class="dentry"><summary><b>${e[0]}</b><span>${e[2]}</span></summary>${gEntry(e)}</details>`).join('') : '<p class="sub">No words found. Ask Claude to add it.</p>';
+  };
+  document.getElementById('dq').addEventListener('input', draw);
+  draw();
+}
+
+// ---------- biology practice problems ----------
+const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup = n => String(n).split('').map(c => SUP[c] || c).join('');
+const PAIR = {A:'T', T:'A', G:'C', C:'G'};
+const triplets = s => s.match(/.{1,3}/g).join(' ');
+function bioCalc(n) {
+  const out = [], kinds = shuf([0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]);
+  for (let k = 0; k < n; k++) {
+    const t = kinds[k % kinds.length];
+    if (t === 0) {
+      let e = rnd(2, 12); if (e === 7) e = 3;
+      const o = [String(e), String(14 - e), String(e + 2)];
+      out.push({t:'mc', art:'water', q:`A solution has [H⁺] = 10${sup(-e)} M. What is its pH?`, o, a:0, e:`pH is the exponent without the minus sign: pH ${e}. ${e < 7 ? 'Below 7, so it is acidic.' : 'Above 7, so it is basic.'}`});
+    } else if (t === 1) {
+      const a = rnd(2, 6), d = rnd(1, 3), b = a + d, f = 10 ** d;
+      const o = [fmt(f) + '×', d + '×', fmt(f * 10) + '×'];
+      out.push({t:'mc', art:'water', q:`How many times more H⁺ does pH ${a} have than pH ${b}?`, o, a:0, e:`${d} step${d > 1 ? 's' : ''} lower, and each step is 10×: ${Array(d).fill(10).join(' × ')} = ${fmt(f)}×. Lower pH = more H⁺.`});
+    } else if (t === 2) {
+      const h = rnd(1, 4), letters = 'ABCDE'.split('').slice(0, h + rnd(0, 1));
+      const g = letters.map((L, i) => i < h ? L + L.toLowerCase() : (Math.random() < .5 ? L + L : L.toLowerCase() + L.toLowerCase())).join('');
+      const ans = 2 ** h, o = [String(ans), String(ans * 2), String(ans + 1)];
+      out.push({t:'mc', art:'pea', q:`How many different gametes can ${g} make?`, o, a:0, e:`Count the heterozygous pairs: ${h}. Gametes = 2${sup(h)} = ${ans}.`});
+    } else if (t === 3) {
+      const seq = Array.from({length:9}, () => 'ATGC'[rnd(0, 3)]).join('');
+      const comp = seq.split('').map(c => PAIR[c]).join('');
+      const wrong1 = comp.replace(/T/g, 'U'), wrong2 = seq.split('').map(c => c === 'G' ? 'C' : c === 'C' ? 'G' : c).join('');
+      const o = [triplets(comp), triplets(wrong1 === comp ? comp.split('').reverse().join('') : wrong1), triplets(wrong2 === comp ? seq : wrong2)];
+      if (new Set(o).size < 3) { k--; continue; }
+      out.push({t:'mc', art:'dna', q:`What is the complementary DNA strand of ${triplets(seq)}?`, o, a:0, e:`In DNA, A pairs with T and G pairs with C. DNA never has U.`});
+    } else if (t === 4) {
+      const seq = Array.from({length:9}, () => 'ATGC'[rnd(0, 3)]).join('');
+      const mrna = seq.split('').map(c => c === 'A' ? 'U' : PAIR[c]).join('');
+      const wrong1 = seq.split('').map(c => PAIR[c]).join(''), wrong2 = seq.replace(/T/g, 'U');
+      const o = [triplets(mrna), triplets(wrong1), triplets(wrong2)];
+      if (new Set(o).size < 3) { k--; continue; }
+      out.push({t:'mc', art:'dna', q:`The DNA template strand is ${triplets(seq)}. What mRNA is made?`, o, a:0, e:`Transcription pairs A→U, T→A, G→C, C→G. RNA uses U instead of T.`});
+    } else {
+      const C = [['Rr × Rr', '25%', 'RR, Rr, Rr, rr: 1 of 4 is rr.'], ['Rr × rr', '50%', 'Rr, Rr, rr, rr: 2 of 4 are rr.'], ['RR × rr', '0%', 'Every child gets R from the RR parent.'], ['rr × rr', '100%', 'Both parents can only give r.'], ['RR × Rr', '0%', 'Every child gets R from the RR parent.']][rnd(0, 4)];
+      const pool = ['0%', '25%', '50%', '75%', '100%'].filter(x => x !== C[1]);
+      const o = [C[1]].concat(shuf(pool).slice(0, 2));
+      out.push({t:'mc', art:'pea', q:`In the cross ${C[0]}, what % of the offspring will be rr (recessive)?`, o, a:0, e:C[2]});
+    }
+  }
+  return out;
+}
+
 // ---------- explore ----------
 function explore() {
   R = {kind:'explore', sid:'nutrition', title:'Explore digestion'};
@@ -378,9 +510,11 @@ P.addEventListener('click', e => {
   const k = a.dataset.act;
   if (k === 'close') return closeP();
   if (k === 'again') { const f = R.again; R = null; return f(); }
-  if (k === 'pick') return qPick(+a.dataset.v, a);
+  if (k === 'pick') { if (R.kind === 'learn') { if (P.querySelector('.sheet.on')) return; R.sel = +a.dataset.v; P.querySelectorAll('.opt.sel').forEach(e => e.classList.remove('sel')); a.classList.add('sel'); const bl = P.querySelector('#bl'); if (bl) { bl.textContent = a.textContent; bl.classList.add('f'); } P.querySelector('[data-act=lcheck]').disabled = false; return; } return qPick(+a.dataset.v, a); }
   if (k === 'check') return qCheck();
-  if (k === 'next') return ({quiz:qNext, sort:sNext})[R.kind]();
+  if (k === 'next') return ({quiz:qNext, sort:sNext, learn:lNext})[R.kind]();
+  if (k === 'lnext') return lNext();
+  if (k === 'lcheck') return lCheck();
   if (k === 'flip') return a.classList.toggle('on');
   if (k === 'cgot') return cNext(true);
   if (k === 'cagain') return cNext(false);
