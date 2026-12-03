@@ -216,3 +216,40 @@ input[type=range]{width:100%;height:44px;accent-color:var(--lem)}
 @keyframes meterGo{from{transform:scaleY(.2)}to{transform:none}}
 @keyframes squeezeL{to{transform:rotate(-10deg)}}
 @keyframes squeezeR{to{transform:rotate(10deg)}}
+/* calculator */
+#calcbtn{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;border:0;background:var(--lem,#f2c94c);color:#14201a;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center}
+#calcbtn.on{display:flex}
+#calcbtn.inplay{bottom:auto;top:max(6px,calc(env(safe-area-inset-top) - 8px));right:12px;width:46px;height:46px;box-shadow:none}
+body.hascalc .bar{padding-right:70px}
+#calcpane{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+#calcpane.on{display:flex}
+.cbox{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#13251a;color:#eef0e6;border-radius:24px 24px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom))}
+.chead{display:flex;align-items:center;justify-content:space-between}
+.chead strong{font-size:20px;font-weight:900}
+.cx{background:none;border:0;font-size:30px;line-height:1;width:44px;height:44px;color:inherit}
+.ctabs{display:flex;gap:6px;margin:6px 0 12px;overflow-x:auto}
+.ctabs button{flex:1 0 auto;white-space:nowrap;border:2px solid #2f4a39;background:none;border-radius:99px;padding:8px 8px;font-weight:800;font-size:13px;min-height:40px}
+.ctabs button.on{background:#f2c94c;color:#14201a;border-color:#f2c94c}
+.ctabs.small button{font-size:13px}
+.cdisp{background:#0a1610;border-radius:16px;padding:12px 14px;margin-bottom:10px;text-align:right;min-height:84px}
+.cexpr{font-size:24px;font-weight:800;word-break:break-all;line-height:1.25}
+.cph{opacity:.4;font-size:16px}
+.cres{font-size:18px;color:#f2c94c;font-weight:800;min-height:26px}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ck{min-height:50px;border:0;border-radius:14px;background:#24402f;font-size:20px;font-weight:800}
+.ck.fn{background:#1b3024;font-size:17px;color:#cfe8d6}
+.ck.op{background:#3a6b4c}
+.ck.eq{background:#e5533d;color:#fff}
+.ck:active{transform:scale(.96)}
+.chist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.chist small{opacity:.6}
+.chist button{text-align:left;border:0;background:#1b3024;border-radius:10px;padding:8px 10px;font-size:15px;word-break:break-all}
+.chist b{color:#f2c94c}
+.cnote{font-size:13px;opacity:.7;margin:12px 0 0}
+.cfield{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:800;margin-bottom:10px;flex:1}
+.cfield input{font:inherit;font-size:18px;font-weight:700;padding:10px 12px;border-radius:12px;border:2px solid #2f4a39;background:#0a1610;color:#eef0e6}
+.crow{display:flex;gap:10px}
+.cout{display:flex;flex-direction:column;gap:4px;font-size:15px;margin-bottom:8px}
+.ctot{font-size:18px;font-weight:900;margin-top:4px}
+.cv{border:0;background:#24506b;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800}
+.cerr{color:#ff9a8a;font-weight:700}
