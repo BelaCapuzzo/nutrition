@@ -8,7 +8,7 @@ Object.entries(window.QBANK || {}).forEach(([sid, bank]) => { const s = SUBJ[sid
 const FOLDERS = [
   {id:'nutrition', name:'Nutrition', code:'HUN 1201', c:'#f08a6f', art:'bread'},
   {id:'biology', name:'General Biology', code:'BSC 1010C', c:'#7fc98f', art:'cell'},
-  {id:'psychology', name:'Psychology', code:'PSY', c:'#b9a3f0', art:'brain'},
+  {id:'psychology', name:'Psychology', code:'DEP 2004 · PSY 2012', c:'#b9a3f0', art:'brain'},
   {id:'chemistry', name:'Chemistry', code:'CHM 1025C · 1045C', c:'#8cc3ee', art:'flask'}
 ];
 const ORG = {mouth:'Mouth',eso:'Esophagus',stomach:'Stomach',liver:'Liver',gall:'Gallbladder',panc:'Pancreas',small:'Small intestine',large:'Large intestine'};
