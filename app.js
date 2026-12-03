@@ -2,13 +2,14 @@
 'use strict';
 const SUBJ = window.SUBJECTS || {};
 // Merge the extra quiz banks: [question, [correct, ...wrong], explanation]
+Object.values(SUBJ).forEach(s => s.units.forEach(u => { u.qs = u.qs || []; u.cards = u.cards || []; u.games = u.games || []; }));
 Object.entries(window.QBANK || {}).forEach(([sid, bank]) => { const s = SUBJ[sid]; if (!s) return;
   s.units.forEach(u => (bank[u.id] || []).forEach(([q, o, e]) => u.qs.push({t: q.includes('___') ? 'fill' : 'mc', q, o: [o[0], ...o.slice(1).sort((x, y) => y.length - x.length).slice(0, 3)], a: 0, e}))); });
 const FOLDERS = [
   {id:'nutrition', name:'Nutrition', code:'HUN 1201', c:'#f08a6f', art:'bread'},
   {id:'biology', name:'General Biology', code:'BSC 1010C', c:'#7fc98f', art:'cell'},
   {id:'psychology', name:'Psychology', code:'PSY', c:'#b9a3f0', art:'brain'},
-  {id:'chemistry', name:'Chemistry', code:'CHM 1045C', c:'#8cc3ee', art:'flask'}
+  {id:'chemistry', name:'Chemistry', code:'CHM 1025C · 1045C', c:'#8cc3ee', art:'flask'}
 ];
 const ORG = {mouth:'Mouth',eso:'Esophagus',stomach:'Stomach',liver:'Liver',gall:'Gallbladder',panc:'Pancreas',small:'Small intestine',large:'Large intestine'};
 const NOTE = {mouth:'Chewing plus salivary amylase starts breaking down starch.',eso:'Muscle waves ("peristalsis") push food down to the stomach.',stomach:'Acid (HCl) and pepsin start protein digestion. Makes intrinsic factor for B12 and the hunger hormone ghrelin.',liver:'Makes bile, processes nutrients, stores glycogen and vitamins A, D, E and K, breaks down alcohol.',gall:'Stores bile and squeezes it out when you eat fat.',panc:'Sends enzymes and bicarbonate to the small intestine. Makes insulin and glucagon.',small:'Most digestion and absorption happens here, through tiny fingers called villi.',large:'Absorbs leftover water and electrolytes. Bacteria ferment fiber and make vitamin K.'};
@@ -144,8 +145,8 @@ function subjectPage(sid) {
   const acts = [];
   if (s.body) acts.push(['body', 'Body map'], ['explore', 'Explore digestion']);
   acts.push(['tf', 'True or false'], ['cases', s.body ? 'Patient cases' : 'Case stories']);
-  if (s.calc) acts.push(['calc', s.calc === 'bio' ? 'Practice problems' : 'Calculations']);
-  acts.push(['mix', 'Mixed review'], ['exam', 'Practice exam (50 questions)'], ['dict', 'Dictionary']);
+  if (s.calc) acts.push(['calc', s.calc === true ? 'Calculations' : 'Practice problems']);
+  acts.push(['mix', 'Mixed review'], ['exam', 'Practice exam'], ['dict', 'Dictionary']);
   const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', exam:'clip', dict:'dict'};
   app.innerHTML = `<div class="wrap"><button class="backbtn" data-go="">‹ All subjects</button>
   <div class="top"><div><h1>${s.name}</h1><p class="sub">${s.code} · ${s.units.length} units</p></div><div class="xp"><b>★</b>${fmt(ps(sid).xp)} XP</div></div>
@@ -184,7 +185,7 @@ function subjAct(sid, k) {
   if (k === 'explore') explore();
   if (k === 'tf') tf(sid);
   if (k === 'cases') quiz(sid, shuf(s.cases.map(c => ({...c, t:'mc'}))).slice(0, 8), 'Patient cases', 'cases');
-  if (k === 'calc') quiz(sid, s.calc === 'bio' ? bioCalc(8) : calcItems(8), s.calc === 'bio' ? 'Practice problems' : 'Calculations', 'calc');
+  if (k === 'calc') quiz(sid, calcFor(s), s.calc === true ? 'Calculations' : 'Practice problems', 'calc');
   if (k === 'dict') location.hash = 'dictionary';
   if (k === 'mix' || k === 'exam') { const pool = s.units.flatMap(u => u.qs.map(q => ({...q, art:u.art}))), n = k === 'mix' ? 15 : 50; quiz(sid, shuf(pool).slice(0, n), k === 'mix' ? 'Mixed review' : 'Practice exam', k, n, pool); }
 }
@@ -214,7 +215,7 @@ function finish(o) {
 function quiz(sid, items, title, key, n, src) {
   if (!items.length) return;
   src = src || items;
-  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, SUBJ[sid].calc === 'bio' ? bioCalc(8) : calcItems(8), title, key) : quiz(sid, shuf(src).slice(0, n || src.length), title, key, n, src)};
+  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, calcFor(SUBJ[sid]), title, key) : quiz(sid, shuf(src).slice(0, n || src.length), title, key, n, src)};
   qShow();
 }
 function qShow() {
@@ -446,6 +447,31 @@ const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶',
 const sup = n => String(n).split('').map(c => SUP[c] || c).join('');
 const PAIR = {A:'T', T:'A', G:'C', C:'G'};
 const triplets = s => s.match(/.{1,3}/g).join(' ');
+
+// ---------- chemistry practice problems ----------
+const sci = (x, p = 3) => { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); if (e >= -2 && e < 4) return e < p ? x.toPrecision(p) : String(Number(x.toPrecision(p))); const m = x / 10 ** e; return `${m.toFixed(p - 1)} × 10${sup(e)}`; };
+const CMP = [['H₂O', 18.02], ['CO₂', 44.01], ['NaCl', 58.44], ['NH₃', 17.03], ['CH₄', 16.04], ['C₆H₁₂O₆', 180.16], ['O₂', 32.00], ['N₂', 28.02], ['CaCO₃', 100.09], ['H₂SO₄', 98.08], ['NaOH', 40.00], ['MgO', 40.30], ['KCl', 74.55], ['HCl', 36.46], ['C₂H₆O', 46.07]];
+const RXN = [['2H₂ + O₂ → 2H₂O', {'H₂':2, 'O₂':1, 'H₂O':2}], ['N₂ + 3H₂ → 2NH₃', {'N₂':1, 'H₂':3, 'NH₃':2}], ['CH₄ + 2O₂ → CO₂ + 2H₂O', {'CH₄':1, 'O₂':2, 'CO₂':1, 'H₂O':2}], ['4Al + 3O₂ → 2Al₂O₃', {'Al':4, 'O₂':3, 'Al₂O₃':2}], ['2Mg + O₂ → 2MgO', {'Mg':2, 'O₂':1, 'MgO':2}], ['C₃H₈ + 5O₂ → 3CO₂ + 4H₂O', {'C₃H₈':1, 'O₂':5, 'CO₂':3, 'H₂O':4}], ['2KClO₃ → 2KCl + 3O₂', {'KClO₃':2, 'KCl':2, 'O₂':3}]];
+function chemCalc(n) {
+  const out = []; const kinds = shuf([0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 3, 3]);
+  for (let k = 0; k < n; k++) {
+    const t = kinds[k % kinds.length]; const [f, M] = CMP[rnd(0, CMP.length - 1)];
+    let q, o, e;
+    if (t === 0) { const g = rnd(20, 900) / 10; q = `How many moles are in ${g} g of ${f}? (molar mass ${M} g/mol)`; o = [sci(g / M), sci(g * M), sci(M / g)]; e = `n = m ÷ M = ${g} ÷ ${M} = ${sci(g / M)} mol.`; }
+    else if (t === 1) { const m = rnd(10, 500) / 100; q = `How many grams are in ${m} mol of ${f}? (molar mass ${M} g/mol)`; o = [sci(m * M), sci(m / M), sci(M / m)]; e = `m = n × M = ${m} × ${M} = ${sci(m * M)} g.`; }
+    else if (t === 2) { const m = rnd(10, 400) / 100; q = `How many molecules are in ${m} mol of ${f}?`; o = [sci(m * 6.022e23), sci(m / 6.022e23), sci(m * 6.022e22)]; e = `Multiply by Avogadro's number: ${m} × 6.022 × 10²³ = ${sci(m * 6.022e23)}.`; }
+    else if (t === 3) { const [eq, c] = RXN[rnd(0, RXN.length - 1)]; const sp = Object.keys(c); let A = sp[rnd(0, sp.length - 1)], B = sp[rnd(0, sp.length - 1)]; if (A === B) { k--; continue; } const a = rnd(1, 12); const ans = a * c[B] / c[A], w1 = a * c[A] / c[B]; if (ans === w1 || ans === a) { k--; continue; } q = `${eq}<br>How many moles of ${B} come from (or react with) ${a} mol of ${A}?`; o = [sci(ans), sci(w1), sci(a)]; e = `Mole ratio ${B} : ${A} = ${c[B]} : ${c[A]}. ${a} × ${c[B]}/${c[A]} = ${sci(ans)} mol.`; }
+    else if (t === 4) { const C = rnd(-40, 120); if (Math.random() < .5) { q = `Convert ${C} °C to kelvin.`; o = [String(Math.round((C + 273.15) * 10) / 10), String(Math.round((C - 273.15) * 10) / 10), String(Math.round((9 / 5 * C + 32) * 10) / 10)]; e = `K = °C + 273.15 = ${Math.round((C + 273.15) * 10) / 10} K.`; } else { const F = Math.round((9 / 5 * C + 32) * 10) / 10; q = `Convert ${C} °C to °F.`; o = [String(F), String(Math.round(((C - 32) * 5 / 9) * 10) / 10), String(Math.round((C + 273.15) * 10) / 10)]; e = `°F = 9/5 × ${C} + 32 = ${F} °F.`; } if (new Set(o).size < 3) { k--; continue; } }
+    else if (t === 5) { const th = rnd(200, 900) / 10, ac = Math.round(th * rnd(55, 95)) / 100; q = `Theoretical yield ${th} g, actual yield ${ac} g. What is the percent yield?`; o = [sci(ac / th * 100) + '%', sci(th / ac * 100) + '%', sci(th - ac) + '%']; e = `${ac} ÷ ${th} × 100 = ${sci(ac / th * 100)}%.`; }
+    else if (t === 6) { const m = rnd(50, 999) / 10, V = rnd(10, 200) / 10; q = `A sample has mass ${m} g and volume ${V} mL. What is its density?`; o = [sci(m / V) + ' g/mL', sci(m * V) + ' g/mL', sci(V / m) + ' g/mL']; e = `d = m ÷ V = ${m} ÷ ${V} = ${sci(m / V)} g/mL.`; }
+    else { const pool = [['0.0045', 2], ['1.050', 4], ['300', 1], ['300.', 3], ['20.10', 4], ['0.000708', 3], ['5.0020', 5], ['12,000', 2], ['6.022 × 10²³', 4], ['101', 3]]; const [num, sf] = pool[rnd(0, pool.length - 1)]; q = `How many significant figures does ${num} have?`; o = [String(sf), String(sf + 1), String(sf === 1 ? 3 : sf - 1)]; e = 'Nonzero digits count; zeros between them count; leading zeros never count; trailing zeros count only with a decimal point.'; }
+    out.push({t:'mc', art:'flask', q, o, a:0, e});
+  }
+  return out;
+}
+const CALCS = {bio: bioCalc, chem: chemCalc};
+const calcFor = s => (CALCS[s.calc] || calcItems)(8);
+
 function bioCalc(n) {
   const out = [], kinds = shuf([0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]);
   for (let k = 0; k < n; k++) {
