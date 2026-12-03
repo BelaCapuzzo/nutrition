@@ -243,6 +243,13 @@ ${bilayer(10, 120, 140)}${bilayer(250, 120, 140)}
 <rect x="160" y="104" width="22" height="90" rx="8" fill="#c2557a"/><rect x="218" y="104" width="22" height="90" rx="8" fill="#c2557a"/>
 ${mv(0, 190, 1, hex(200, 50, 16, '#f2c94c'), 2.4)}
 ${pop(3.4, pill(200, 280, 'protein channel', '#f2c94c'))}`)},
+{d:12, cap:"Osmosis: water moves across the membrane toward the side with MORE solute (dissolved stuff, like salt or sugar). The solute is too big to cross, so the water moves instead, until both sides are balanced.", svg:() => svg(bg.teal, `
+${bilayer(0, 135, 400)}
+${T(60, 34, 'less solute', '#f2c94c', 'vl')}${T(60, 288, 'MORE solute', '#f2c94c', 'vl')}
+${[[200, 60], [320, 80]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="11" fill="#f2c94c" stroke="#c99a1e"/>`).join('')}
+${[[140, 220], [200, 250], [260, 215], [320, 250], [360, 215], [110, 255]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="11" fill="#f2c94c" stroke="#c99a1e"/>`).join('')}
+${[120, 170, 250, 290, 350].map((x, i) => mv(0, 150, 1 + i * .6, water(x, 70, .45), 1.6)).join('')}
+${pop(5, pill(270, 34, 'water goes DOWN ↓', '#fff'))}`)},
 {d:11, cap:"Osmosis is water moving toward more solute. In a hypotonic solution the cell swells. In isotonic, nothing changes. In a hypertonic solution the cell shrinks.", svg:() => svg(bg.teal, `
 ${[[70, 1.3, 'hypotonic', 'swells'], [200, 1, 'isotonic', 'same'], [330, .72, 'hypertonic', 'shrinks']].map((c, i) => `<g transform="translate(${c[0]} 140)">${scl(c[1], 1.2, `<circle r="40" fill="#e5533d" stroke="#a82e1f" stroke-width="3"/>${eyes(0, -4, .8, i === 2 ? 'sad' : i === 0 ? 'wow' : '')}`, 2.4)}</g>${T(c[0], 230, c[2], '#fff', 'vl')}${T(c[0], 252, c[3])}`).join('')}
 ${fade(.4, T(200, 40, 'red blood cells in 3 solutions', '#f2c94c', 'vl'))}`)},
@@ -314,13 +321,20 @@ ${pop(3.4, pill(250, 110, 'acetyl CoA', '#f2c94c'))}${pop(4.2, pill(320, 190, '+
 {d:10, cap:"Step 3: the citric acid (Krebs) cycle spins twice per glucose. It releases CO₂ and fills up electron carriers: 6 NADH, 2 FADH₂ and 2 ATP.", svg:() => svg(bg.pink, `
 <g transform="translate(160 150)">${spin(`<circle r="70" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="40 14"/><path d="M70 0l-10 -14h20z" fill="#fff"/>`, 5)}</g>${T(160, 155, 'Krebs', '#fff', 'vl')}
 ${['6 NADH', '2 FADH₂', '2 ATP', 'CO₂'].map((t, i) => pop(1.4 + i * .7, pill(320, 70 + i * 50, t, ['#9fd3e6', '#cdb8f5', '#f2c94c', '#9aa59d'][i]))).join('')}`)},
-{d:12, cap:"Step 4, the electron transport chain: NADH and FADH₂ hand off electrons. Proteins pump H⁺ across the membrane. H⁺ rushes back through ATP synthase, which spins and makes about 28 ATP. Oxygen grabs the electrons and makes water.", svg:() => svg(bg.orange, `
-<rect x="0" y="120" width="400" height="56" fill="#f2c94c"/>${T(40, 110, 'H⁺ H⁺ H⁺', '#7d1219')}
-${[70, 150, 230].map(x => `<rect x="${x}" y="110" width="44" height="76" rx="14" fill="#7b4ea8"/>`).join('')}
-${mv(160, 0, .6, e(80, 148), 3.4)}
-${[90, 170, 250].map((x, i) => mv(0, -70, 1 + i * .9, `<circle cx="${x}" cy="200" r="8" fill="#e5533d"/>`, 1)).join('')}
-<g transform="translate(330 148)">${spin(`<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#3b78c2"/><path d="M-20 0h40M0-20v40" stroke="#fff" stroke-width="5"/>`, 2)}</g>
-${pop(4.4, `${atp(330, 240, 3, .6)}${T(340, 280, '~28 ATP', '#3b1a5c', 'vl')}`)}${pop(5.2, `${water(240, 250, .6)}${T(180, 256, 'O₂ + e⁻ →', '#3b1a5c')}`)}`)},
+{d:14, cap:"Step 4, the electron transport chain, on the inner membrane of the mitochondrion: electrons hop from protein to protein. Each hop pumps H⁺ up into the space between the membranes. H⁺ piles up there, then rushes back down through ATP synthase, which spins like a turbine and makes about 28 ATP. At the end, oxygen grabs the electrons and makes water.", svg:() => svg(bg.orange, `
+${T(200, 28, 'space between membranes', '#7d1219', 'vl')}${T(90, 290, 'matrix (inside)', '#3b1a5c', 'vl')}
+<rect x="0" y="130" width="400" height="50" fill="#f2c94c"/>
+${[50, 120, 190].map(x => `<rect x="${x}" y="118" width="44" height="74" rx="14" fill="#7b4ea8"/>`).join('')}
+<rect x="306" y="112" width="44" height="86" rx="10" fill="#3b78c2"/>
+${fade(.2, T(72, 220, 'NADH', '#3b1a5c'))}
+${mv(150, 0, .6, e(72, 205), 3)}
+${[72, 142, 212].map((x, i) => mv(0, -150, 1 + i * .9, `<circle cx="${x}" cy="200" r="8" fill="#e5533d"/>`, .9)).join('')}
+${fade(3.6, [60, 90, 120, 150, 180, 210, 240, 270].map((x, i) => `<circle cx="${x}" cy="${70 + (i % 2) * 18}" r="7" fill="#e5533d"/>`).join('') + T(150, 110, 'lots of H⁺', '#7d1219'))}
+${[0, 1, 2, 3].map(i => mv(0, 150, 4.2 + i * .5, `<circle cx="328" cy="70" r="8" fill="#e5533d"/>`, 1)).join('')}
+<g transform="translate(328 155)"><g style="animation:spin 1s linear 4.2s infinite"><path d="M-16 0h32M0-16v32" stroke="#fff" stroke-width="5"/></g></g>
+${fade(3.9, T(328, 104, 'ATP synthase', '#3b1a5c'))}
+${pop(5.6, `${atp(330, 250, 3, .6)}`)}${pop(6.4, T(345, 280, '~28 ATP', '#3b1a5c', 'vl'))}
+${pop(3.6, `${water(212, 236, .6)}${T(212, 266, 'O₂ + e⁻ → water', '#3b1a5c')}`)}`)},
 {d:9, cap:"Total: about 32 ATP from one glucose. Most of it comes from the electron transport chain.", svg:() => svg(bg.cream, `
 <path d="M40 250h330" stroke="#17402a" stroke-width="3"/>
 ${[['glycolysis', 2], ['Krebs', 2], ['ETC', 28]].map((b, i) => `<rect x="${70 + i * 100}" y="${250 - b[1] * 6.5}" width="60" height="${b[1] * 6.5}" rx="6" fill="${['#f7a545', '#c2557a', '#3b78c2'][i]}" style="transform-origin:50% 100%;animation:growUp 1.4s ${.4 + i * .7}s both"/>${T(100 + i * 100, 274, b[0], '#17402a')}${pop(1.6 + i * .7, T(100 + i * 100, 240 - b[1] * 6.5, b[1], '#17402a', 'vl'))}`).join('')}
