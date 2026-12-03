@@ -1,6 +1,9 @@
 {
 'use strict';
 const SUBJ = window.SUBJECTS || {};
+// Merge the extra quiz banks: [question, [correct, ...wrong], explanation]
+Object.entries(window.QBANK || {}).forEach(([sid, bank]) => { const s = SUBJ[sid]; if (!s) return;
+  s.units.forEach(u => (bank[u.id] || []).forEach(([q, o, e]) => u.qs.push({t: q.includes('___') ? 'fill' : 'mc', q, o: [o[0], ...o.slice(1).sort((x, y) => y.length - x.length).slice(0, 3)], a: 0, e}))); });
 const FOLDERS = [
   {id:'nutrition', name:'Nutrition', code:'HUN 1201', c:'#f08a6f', art:'bread'},
   {id:'biology', name:'General Biology', code:'BSC 1010C', c:'#7fc98f', art:'cell'},
@@ -142,8 +145,8 @@ function subjectPage(sid) {
   if (s.body) acts.push(['body', 'Body map'], ['explore', 'Explore digestion']);
   acts.push(['tf', 'True or false'], ['cases', s.body ? 'Patient cases' : 'Case stories']);
   if (s.calc) acts.push(['calc', s.calc === 'bio' ? 'Practice problems' : 'Calculations']);
-  acts.push(['mix', 'Mixed review'], ['dict', 'Dictionary']);
-  const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', dict:'dict'};
+  acts.push(['mix', 'Mixed review'], ['exam', 'Practice exam (50 questions)'], ['dict', 'Dictionary']);
+  const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', exam:'clip', dict:'dict'};
   app.innerHTML = `<div class="wrap"><button class="backbtn" data-go="">‹ All subjects</button>
   <div class="top"><div><h1>${s.name}</h1><p class="sub">${s.code} · ${s.units.length} units</p></div><div class="xp"><b>★</b>${fmt(ps(sid).xp)} XP</div></div>
   <div class="acts">${acts.map(([k, l]) => `<button class="act" data-sact="${k}">${art(icon[k])}${l}</button>`).join('')}</div>
@@ -155,8 +158,8 @@ function unitMenu(sid, ui) {
   const u = SUBJ[sid].units[ui], b = ps(sid).best;
   const gname = {match:'Match pairs', sort:'Sort it', order:'Put in order'};
   const V = (window.VIDEOS || {})[u.id];
-  const items = (V ? [['watch', 'play', 'Watch', `Animated lesson · ${V.scenes.length} scenes`, b[u.id + ':watch'] ? '✓' : '']] : []).concat(u.learn ? [['learn', 'book', 'Learn', 'The lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${u.qs.length} questions`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${u.qs.length}` : ''],
-    ['cards', 'cards', 'Flashcards', `${u.cards.length} cards`, b[u.id + ':cards'] ? '✓' : '']]
+  const items = (V ? [['watch', 'play', 'Watch', `Animated lesson · ${V.scenes.length} scenes`, b[u.id + ':watch'] ? '✓' : '']] : []).concat(u.learn ? [['learn', 'book', 'Learn', 'The lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${Math.min(15, u.qs.length)} random questions · new mix every time`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${Math.min(15, u.qs.length)}` : '']].concat(u.qs.length > 15 ? [['quizall', 'clip', 'Big quiz', `All ${u.qs.length} questions`, b[u.id + ':quizall'] ? `${b[u.id + ':quizall']}/${u.qs.length}` : '']] : []).concat([
+    ['cards', 'cards', 'Flashcards', `${u.cards.length} cards`, b[u.id + ':cards'] ? '✓' : '']])
     .concat(u.games.map((g, gi) => ['g' + gi, g.type, g.title, gname[g.type], b[u.id + ':g' + gi] ? '✓' : ''])));
   const m = document.createElement('div');
   m.className = 'menu';
@@ -167,7 +170,7 @@ function unitMenu(sid, ui) {
     m.remove(); const k = it.dataset.mi;
     if (k === 'watch') watch(sid, u, V);
     else if (k === 'learn') learn(sid, u);
-    else if (k === 'quiz') quiz(sid, shuf(u.qs.map(q => ({...q, art:u.art}))), u.name, u.id + ':quiz');
+    else if (k === 'quiz' || k === 'quizall') { const pool = u.qs.map(q => ({...q, art:u.art})), n = k === 'quiz' ? 15 : pool.length; quiz(sid, shuf(pool).slice(0, n), k === 'quiz' ? u.name : u.name + ' · Big quiz', u.id + ':' + k, n, pool); }
     else if (k === 'cards') cards(sid, u.cards, u.name, u.id + ':cards');
     else { const gi = +k.slice(1), g = u.games[gi]; ({match, sort:sortG, order:orderG})[g.type](sid, g, g.title, u.id + ':' + k); }
   });
@@ -183,7 +186,7 @@ function subjAct(sid, k) {
   if (k === 'cases') quiz(sid, shuf(s.cases.map(c => ({...c, t:'mc'}))).slice(0, 8), 'Patient cases', 'cases');
   if (k === 'calc') quiz(sid, s.calc === 'bio' ? bioCalc(8) : calcItems(8), s.calc === 'bio' ? 'Practice problems' : 'Calculations', 'calc');
   if (k === 'dict') location.hash = 'dictionary';
-  if (k === 'mix') quiz(sid, shuf(s.units.flatMap(u => u.qs.map(q => ({...q, art:u.art})))).slice(0, 15), 'Mixed review', 'mix');
+  if (k === 'mix' || k === 'exam') { const pool = s.units.flatMap(u => u.qs.map(q => ({...q, art:u.art}))), n = k === 'mix' ? 15 : 50; quiz(sid, shuf(pool).slice(0, n), k === 'mix' ? 'Mixed review' : 'Practice exam', k, n, pool); }
 }
 
 // ---------- play shell ----------
@@ -208,9 +211,10 @@ function finish(o) {
 }
 
 // ---------- quiz ----------
-function quiz(sid, items, title, key) {
+function quiz(sid, items, title, key, n, src) {
   if (!items.length) return;
-  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, SUBJ[sid].calc === 'bio' ? bioCalc(8) : calcItems(8), title, key) : quiz(sid, shuf(items), title, key)};
+  src = src || items;
+  R = {kind:'quiz', sid, title, key, queue:items.map(q => ({...q})), total:items.length, i:0, right:0, xp:0, missed:[], sel:null, again:() => key === 'calc' ? quiz(sid, SUBJ[sid].calc === 'bio' ? bioCalc(8) : calcItems(8), title, key) : quiz(sid, shuf(src).slice(0, n || src.length), title, key, n, src)};
   qShow();
 }
 function qShow() {
@@ -404,16 +408,17 @@ function lShow() {
     R.sel = null;
     const ord = shuf(st.o.map((_, i) => i));
     const qt = st.t === 'fill' ? gl(st.q).replace('___', '<span class="blank" id="bl">&nbsp;</span>') : gl(st.q);
-    open(bar(pct) + `<div class="lcard"><p class="lcheck">Quick check</p><p class="q">${qt}</p><div class="opts">${ord.map(i => `<button class="opt" data-act="pick" data-v="${i}">${st.o[i]}</button>`).join('')}</div></div><div class="panel"><button class="check" data-act="lcheck" disabled>Check</button></div><div class="sheet" id="sh"></div>`);
+    open(bar(pct) + `<div class="lcard"><p class="lcheck">Quick check</p><p class="q">${qt}</p><div class="opts">${ord.map(i => `<button class="opt" data-act="pick" data-v="${i}">${st.o[i]}</button>`).join('')}</div></div><div class="panel lpanel">${R.i > 0 ? '<button class="ghost lback" data-act="lprev">‹ Back</button>' : ''}<button class="check" data-act="lcheck" disabled>Check</button></div><div class="sheet" id="sh"></div>`);
     return;
   }
   const lines = st.t.split('\n');
-  open(bar(pct) + `<div class="lcard"><div class="lart">${art(st.art || R.u.art)}</div><p class="lstep">${R.u.mod} · Step ${R.i + 1} of ${R.steps.length}</p><h2>${st.h}</h2>${lines.map(l => `<p>${gl(l)}</p>`).join('')}<p class="hint2">Tap an underlined word to see what it means.</p></div><div class="panel"><button class="check" data-act="lnext">Continue</button></div>`);
+  open(bar(pct) + `<div class="lcard"><div class="lart">${art(st.art || R.u.art)}</div><p class="lstep">${R.u.mod} · Step ${R.i + 1} of ${R.steps.length}</p><h2>${st.h}</h2>${lines.map(l => `<p>${gl(l)}</p>`).join('')}<p class="hint2">Tap an underlined word to see what it means.</p></div><div class="panel lpanel">${R.i > 0 ? '<button class="ghost lback" data-act="lprev">‹ Back</button>' : ''}<button class="check" data-act="lnext">Continue</button></div>`);
   P.querySelector('.lcard').scrollTop = 0;
 }
 function lCheck() {
   const st = R.steps[R.i], ok = R.sel === st.a;
-  R.checks++; if (ok) { R.right++; R.xp += 5; }
+  R.done1 = R.done1 || {};
+  if (!R.done1[R.i]) { R.done1[R.i] = 1; R.checks++; if (ok) { R.right++; R.xp += 5; } }
   sheet(ok, (ok ? '' : `Answer: <b>${st.o[st.a]}</b>. `) + st.e);
 }
 function lNext() {
@@ -564,6 +569,7 @@ P.addEventListener('click', e => {
   if (k === 'check') return qCheck();
   if (k === 'next') return ({quiz:qNext, sort:sNext, learn:lNext})[R.kind]();
   if (k === 'lnext') return lNext();
+  if (k === 'lprev') { if (R.i > 0) { R.i--; lShow(); } return; }
   if (k === 'vplay') return vPlay();
   if (k === 'vnext') { if (R.i < R.V.scenes.length - 1) { R.i++; R.started = true; vScene(true); } else vAdvance(); return; }
   if (k === 'vprev') { if (R.i > 0) R.i--; R.started = true; return vScene(true); }
