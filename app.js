@@ -9,13 +9,15 @@ const FOLDERS = [
   {id:'nutrition', name:'Nutrition', code:'HUN 1201', c:'#f08a6f', art:'bread'},
   {id:'biology', name:'General Biology', code:'BSC 1010C', c:'#7fc98f', art:'cell'},
   {id:'psychology', name:'Psychology', code:'DEP 2004 · PSY 2012', c:'#b9a3f0', art:'brain'},
-  {id:'chemistry', name:'Chemistry', code:'CHM 1025C · 1045C', c:'#8cc3ee', art:'flask'}
+  {id:'chemistry', name:'Chemistry', code:'CHM 1025C · 1045C', c:'#8cc3ee', art:'flask'},
+  {id:'asl', name:'ASL', code:'American Sign Language', c:'#f7b267', art:'hand'}
 ];
 const ORG = {mouth:'Mouth',eso:'Esophagus',stomach:'Stomach',liver:'Liver',gall:'Gallbladder',panc:'Pancreas',small:'Small intestine',large:'Large intestine'};
 const NOTE = {mouth:'Chewing plus salivary amylase starts breaking down starch.',eso:'Muscle waves ("peristalsis") push food down to the stomach.',stomach:'Acid (HCl) and pepsin start protein digestion. Makes intrinsic factor for B12 and the hunger hormone ghrelin.',liver:'Makes bile, processes nutrients, stores glycogen and vitamins A, D, E and K, breaks down alcohol.',gall:'Stores bile and squeezes it out when you eat fat.',panc:'Sends enzymes and bicarbonate to the small intestine. Makes insulin and glucagon.',small:'Most digestion and absorption happens here, through tiny fingers called villi.',large:'Absorbs leftover water and electrolytes. Bacteria ferment fiber and make vitamin K.'};
 const ORDER = ['mouth','eso','stomach','liver','gall','panc','small','large'];
 const LBL = {mouth:[40,58,'e',137,58],eso:[262,96,'s',152,96],liver:[40,140,'e',90,140],gall:[40,190,'e',112,178],stomach:[262,160,'s',215,160],panc:[262,214,'s',205,212],small:[262,290,'s',184,290],large:[40,300,'e',100,300]};
 const ART = {
+hand:`<g transform="translate(100 112) scale(1.35)"><g transform="rotate(-14 22 26)"><rect x="17" y="-8" width="14" height="38" rx="7" fill="#fff" stroke="#3b2a1e" stroke-width="4"/></g>${[[-19,34],[-7,46],[5,50],[17,46]].map(f=>`<rect x="${f[0]-6}" y="${-f[1]}" width="12" height="${f[1]+6}" rx="6" fill="#fff" stroke="#3b2a1e" stroke-width="4"/>`).join('')}<rect x="-27" y="-6" width="54" height="52" rx="18" fill="#fff" stroke="#3b2a1e" stroke-width="4"/><path d="M-12 22q12 10 24 0" stroke="#e5533d" stroke-width="4" fill="none" stroke-linecap="round"/></g>`,
 play:`<circle cx="100" cy="100" r="78" fill="#e5533d"/><path d="M82 62l58 38l-58 38z" fill="#fff"/>`,
 atom:`<circle cx="100" cy="100" r="16" fill="#e5533d"/><circle cx="108" cy="94" r="10" fill="#f2c94c"/><g fill="none" stroke="#f4efe2" stroke-width="5"><ellipse cx="100" cy="100" rx="78" ry="28"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(120 100 100)"/></g><circle cx="178" cy="100" r="8" fill="#9fd3e6"/><circle cx="61" cy="33" r="8" fill="#9fd3e6"/><circle cx="61" cy="167" r="8" fill="#9fd3e6"/>`,
 chain:`<g stroke="#f4efe2" stroke-width="7">${[[40,120,75,80],[75,80,115,120],[115,120,150,80],[75,80,75,40],[150,80,150,40]].map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</g>${[[40,120],[75,80],[115,120],[150,80]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="17" fill="#4b4f4d" stroke="#f4efe2" stroke-width="4"/>`).join('')}<circle cx="75" cy="36" r="12" fill="#e5533d"/><circle cx="150" cy="36" r="12" fill="#9fd3e6"/><circle cx="115" cy="158" r="11" fill="#f4efe2"/>`,
@@ -143,11 +145,12 @@ function homePage() {
 function subjectPage(sid) {
   const s = SUBJ[sid], b = ps(sid).best;
   const acts = [];
+  if (s.asl) acts.push(['aspell', 'Fingerspelling'], ['adict', 'Sign dictionary']);
   if (s.body) acts.push(['body', 'Body map'], ['explore', 'Explore digestion']);
-  acts.push(['tf', 'True or false'], ['cases', s.body ? 'Patient cases' : 'Case stories']);
+  acts.push(['tf', 'True or false'], ['cases', s.body ? 'Patient cases' : s.asl ? 'Real-life situations' : 'Case stories']);
   if (s.calc) acts.push(['calc', s.calc === true ? 'Calculations' : 'Practice problems']);
-  acts.push(['mix', 'Mixed review'], ['exam', 'Practice exam'], ['dict', 'Dictionary']);
-  const icon = {body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', exam:'clip', dict:'dict'};
+  acts.push(['mix', 'Mixed review'], ['exam', 'Practice exam']); if (!s.asl) acts.push(['dict', 'Dictionary']);
+  const icon = {aspell:'hand', adict:'dict', body:'body', explore:'gut', tf:'bolt', cases:'clip', calc:'calc', mix:'mix', exam:'clip', dict:'dict'};
   app.innerHTML = `<div class="wrap"><button class="backbtn" data-go="">‹ All subjects</button>
   <div class="top"><div><h1>${s.name}</h1><p class="sub">${s.code} · ${s.units.length} units</p></div><div class="xp"><b>★</b>${fmt(ps(sid).xp)} XP</div></div>
   <div class="acts">${acts.map(([k, l]) => `<button class="act" data-sact="${k}">${art(icon[k])}${l}</button>`).join('')}</div>
@@ -159,7 +162,7 @@ function unitMenu(sid, ui) {
   const u = SUBJ[sid].units[ui], b = ps(sid).best;
   const gname = {match:'Match pairs', sort:'Sort it', order:'Put in order'};
   const V = (window.VIDEOS || {})[u.id];
-  const items = (V ? [['watch', 'play', 'Watch', `Animated lesson · ${V.scenes.length} scenes`, b[u.id + ':watch'] ? '✓' : '']] : []).concat(u.learn ? [['learn', 'book', 'Learn', 'The lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${Math.min(15, u.qs.length)} random questions · new mix every time`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${Math.min(15, u.qs.length)}` : '']].concat(u.qs.length > 15 ? [['quizall', 'clip', 'Big quiz', `All ${u.qs.length} questions`, b[u.id + ':quizall'] ? `${b[u.id + ':quizall']}/${u.qs.length}` : '']] : []).concat([
+  const items = ((u.signs || u.letters) && window.ASLX ? [['asigns', 'hand', u.letters ? 'Learn the letters' : 'Learn the signs', `${(u.signs || u.letters).length} ${u.letters ? 'letters' : 'signs'} · animation + real video`, b[u.id + ':signs'] ? '✓' : ''], ['aprac', 'play', 'Sign practice', 'Watch and choose', b[u.id + ':practice'] ? `${b[u.id + ':practice']}` : '']] : []).concat(V ? [['watch', 'play', 'Watch', `Animated lesson · ${V.scenes.length} scenes`, b[u.id + ':watch'] ? '✓' : '']] : []).concat(u.learn ? [['learn', 'book', 'Learn', 'The lesson, step by step', b[u.id + ':learn'] ? '✓' : '']] : []).concat([['quiz', 'quiz', 'Quiz', `${Math.min(15, u.qs.length)} random questions · new mix every time`, b[u.id + ':quiz'] ? `${b[u.id + ':quiz']}/${Math.min(15, u.qs.length)}` : '']].concat(u.qs.length > 15 ? [['quizall', 'clip', 'Big quiz', `All ${u.qs.length} questions`, b[u.id + ':quizall'] ? `${b[u.id + ':quizall']}/${u.qs.length}` : '']] : []).concat([
     ['cards', 'cards', 'Flashcards', `${u.cards.length} cards`, b[u.id + ':cards'] ? '✓' : '']])
     .concat(u.games.map((g, gi) => ['g' + gi, g.type, g.title, gname[g.type], b[u.id + ':g' + gi] ? '✓' : ''])));
   const m = document.createElement('div');
@@ -169,7 +172,8 @@ function unitMenu(sid, ui) {
     if (e.target === m) return m.remove();
     const it = e.target.closest('[data-mi]'); if (!it) return;
     m.remove(); const k = it.dataset.mi;
-    if (k === 'watch') watch(sid, u, V);
+    if (k === 'asigns' || k === 'aprac') ASLX.run(k, sid, u);
+    else if (k === 'watch') watch(sid, u, V);
     else if (k === 'learn') learn(sid, u);
     else if (k === 'quiz' || k === 'quizall') { const pool = u.qs.map(q => ({...q, art:u.art})), n = k === 'quiz' ? 15 : pool.length; quiz(sid, shuf(pool).slice(0, n), k === 'quiz' ? u.name : u.name + ' · Big quiz', u.id + ':' + k, n, pool); }
     else if (k === 'cards') cards(sid, u.cards, u.name, u.id + ':cards');
@@ -181,6 +185,7 @@ function unitMenu(sid, ui) {
 
 function subjAct(sid, k) {
   const s = SUBJ[sid];
+  if (window.ASLX && ASLX.act(k, sid)) return;
   if (k === 'body') quiz(sid, shuf(s.units.flatMap(u => u.qs.filter(q => q.t === 'tap'))).slice(0, 12), 'Body map', 'body');
   if (k === 'explore') explore();
   if (k === 'tf') tf(sid);
@@ -615,6 +620,7 @@ P.addEventListener('keydown', e => {
   if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); qPick(g.dataset.org, g); }
 });
 P.addEventListener('input', e => { if (e.target.id === 'rg') reveal(+e.target.value); });
+window.APP = {open, bar, finish, closeP, shuf, setProg, addXP, setBest, gl, art, getR: () => R, setR: r => { R = r; }};
 addEventListener('hashchange', () => { document.querySelectorAll('.menu').forEach(m => m.remove()); render(); scrollTo(0, 0); });
 render();
 }

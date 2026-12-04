@@ -253,3 +253,79 @@ body.hascalc .bar{padding-right:70px}
 .ctot{font-size:18px;font-weight:900;margin-top:4px}
 .cv{border:0;background:#24506b;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800}
 .cerr{color:#ff9a8a;font-weight:700}
+/* ---------- ASL ---------- */
+.asl-anim{background:#fdf3e4;border-radius:20px;overflow:hidden;margin:6px 0 10px}
+.asls{display:block;width:100%;height:auto}
+.asls .am{transform-box:fill-box;transform-origin:50% 85%}
+.asls .aloc{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.asls .brow{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.asls .brow.down{transform:translateY(5px) scaleY(.7)}
+.asls .brow.up{transform:translateY(-6px)}
+.asls .brow.sad{transform:translateY(-2px) rotate(-4deg)}
+.asl-cap{font:900 22px ui-rounded,system-ui,sans-serif;fill:#3b2a1e}
+@keyframes aTap{0%,100%{transform:translate(0,0)}22%,62%{transform:translate(var(--dx),var(--dy))}42%{transform:translate(0,0)}}
+@keyframes aMove{0%{transform:translate(0,0) scale(1);opacity:0}8%{opacity:1;transform:translate(0,0) scale(1)}58%,86%{transform:translate(var(--dx),var(--dy)) scale(var(--s));opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--s));opacity:0}}
+@keyframes aFold{0%,100%{transform:scaleY(1)}25%,75%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
+@keyframes aShake{0%,50%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes aNod{0%,50%,100%{transform:translateY(0) scaleY(1)}25%,75%{transform:translateY(8px) scaleY(.8)}}
+@keyframes aCircle{0%,100%{transform:translate(12px,0)}25%{transform:translate(0,12px)}50%{transform:translate(-12px,0)}75%{transform:translate(0,-12px)}}
+@keyframes aTwist{0%,15%{transform:rotate(0)}55%,85%{transform:rotate(var(--r))}100%{transform:rotate(0)}}
+@keyframes aPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes aWave{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes aRock{0%,100%{transform:translateX(-12px) rotate(-6deg)}50%{transform:translateX(12px) rotate(6deg)}}
+@keyframes aArc{0%{transform:translate(0,0) scale(1)}25%{transform:translate(-4px,-12px) scale(1.08)}45%{transform:translate(-8px,0) scale(1.14)}70%{transform:translate(-12px,-12px) scale(1.22)}90%,100%{transform:translate(-16px,0) scale(1.3)}}
+@keyframes aSqueeze{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.72)}}
+@keyframes aZig{0%,10%{transform:translate(0,0)}35%{transform:translate(34px,0)}60%{transform:translate(0,26px)}85%,100%{transform:translate(34px,26px)}}
+@keyframes aOut{0%,40%{opacity:1}55%,92%{opacity:0}100%{opacity:1}}
+@keyframes aIn{0%,40%{opacity:0}55%,92%{opacity:1}100%{opacity:0}}
+.glossh{letter-spacing:.02em}
+.howlist p{margin:4px 0;font-size:16px}
+.howlist b{color:var(--tom,#e5533d)}
+.lbig{display:flex;justify-content:center;background:#fff;border-radius:20px;padding:12px;margin:8px 0}
+.lpic{display:block;background:#fff;border-radius:12px;object-fit:contain}
+.lpic.big{width:min(62vw,230px);height:min(62vw,230px)}
+.lpic.sm{width:64px;height:64px}
+.lbig .lpic.dbl{transform:translateX(18px);transition:transform .3s}
+.ltip{font-size:18px;font-weight:700}
+.lrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lrow figure,.spellgrid figure{margin:0;text-align:center;font-weight:900}
+.lchoose{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.lchoose.wrap{justify-content:flex-start}
+.lopt{border:3px solid transparent;border-radius:16px;background:#fff;padding:6px;color:#222;display:flex;flex-direction:column;align-items:center;font-weight:900}
+.lopt .lpic{width:96px;height:96px}
+.lchoose.wrap .lopt .lpic{width:56px;height:56px}
+.lopt.sel,.sopt.sel{border-color:var(--tom,#e5533d);box-shadow:0 0 0 3px rgba(229,83,61,.3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sopt{border:3px solid transparent;border-radius:18px;padding:0;overflow:hidden;background:#fdf3e4}
+.spellrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.spellrow span{opacity:0;animation:popIn .4s both}
+.spellrow .lpic{width:72px;height:72px}
+.spellbig{min-height:250px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:20px;margin:8px 0}
+.spdone{font-size:80px;font-weight:900;color:#ccc}
+.sprow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.sprow span{font-weight:800;opacity:.7;margin-left:6px}
+.ghost.small{min-height:36px;padding:4px 12px;font-size:14px}
+.ghost.small.on{background:var(--lem,#f2c94c);color:#14201a}
+.spin{width:100%;font:inherit;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;border-radius:14px;border:2px solid #2f4a39;background:#0a1610;color:#eef0e6;margin:8px 0}
+.spellgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.spellgrid .gap{width:24px}
+.aspt{margin-bottom:6px}
+.adlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.adi{text-align:left;border:0;border-radius:14px;background:rgba(255,255,255,.08);padding:10px 12px;display:flex;flex-direction:column}
+.adi small{opacity:.7}
+.ytbox{margin:8px 0}
+.ytgo{width:100%}
+.ytwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mcover{position:absolute;background:#1d2b23;border:2px dashed #f2c94c;border-radius:12px;touch-action:none;cursor:move;display:flex;align-items:center;justify-content:center}
+.mcover span{font-size:11px;color:#f2c94c;font-weight:800;text-align:center;pointer-events:none;padding:0 4px}
+.mcover.off{display:none}
+.mrz{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;background:#f2c94c;border-radius:8px 0 10px 0;cursor:nwse-resize}
+.ytctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ytctl button{border:0;border-radius:99px;background:rgba(255,255,255,.12);padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
+.ytt{font-size:14px;opacity:.85;margin:6px 0 0}
+.ytcred{font-size:12px;opacity:.55;margin:4px 0 0}
+.ytoff{font-size:14px;opacity:.8}
+.ytoff a{color:var(--lem,#f2c94c)}
+.aprac .q small{opacity:.75;font-weight:600}
+.sprow .ghost{width:auto;flex:0 0 auto}
